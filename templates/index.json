@@ -8,2165 +8,323 @@
  * ------------------------------------------------------------
  */
 {
-  "sections": {
-    "slideshow": {
-      "type": "slideshow",
-      "blocks": {
-        "slide-1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/3-3.webp",
-            "heading": "Super3Grove™",
-            "text": "<p><em>Iconically Inspired by the stunning Supertree Grove</em></p>",
-            "text_font": "domine_n4",
-            "text_backdrop": true,
-            "text_backdrop_color": "#000000",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "button_label": "Shop Collections",
-            "button_link": "",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false,
-            "color_button_text": "",
-            "color_button_background": "#ffddbf",
-            "color_button_gradient": "",
-            "heading_font": "EB Garamond",
-            "heading_font_size": 0,
-            "heading_width": 50,
-            "heading_position": "middle-center",
-            "button_position": "middle-center"
-          }
-        },
-        "slide-2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/toronto_2_50d6c6bc-ec23-4c5e-89a2-f7a6d79ffb67.webp",
-            "heading": "Curated for the adventurous",
-            "text": "",
-            "text_font": "assistant_n4",
-            "text_backdrop": false,
-            "text_backdrop_color": "#000000",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Shop Helmets",
-            "button_link": "",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false,
-            "color_button_text": "",
-            "color_button_background": "",
-            "color_button_gradient": "",
-            "heading_font": "",
-            "heading_font_size": 0,
-            "heading_width": 45,
-            "heading_position": "bottom-left",
-            "button_position": "bottom-right"
-          }
-        },
-        "slide-3": {
-          "type": "video",
-          "disabled": true,
-          "settings": {
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "description": "",
-            "video_url_mobile": "",
-            "heading": "DUST AND WATERPROOF",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "button_label": "Shop Speakers",
-            "button_link": "",
-            "button_style": "primary",
-            "button_external": false,
-            "button_icon": false,
-            "color_button_text": "",
-            "color_button_background": "",
-            "color_button_gradient": "",
-            "heading_font": "",
-            "heading_font_size": 0,
-            "heading_width": 45,
-            "heading_position": "bottom-left",
-            "button_position": "bottom-right"
-          }
-        }
-      },
-      "block_order": [
-        "slide-1",
-        "slide-2",
-        "slide-3"
-      ],
-      "settings": {
-        "autoplay": true,
-        "autoplay_speed": 3,
-        "transition_direction": "vertical",
-        "enable_zoom": true,
-        "disable_hover_pause": true,
-        "show_slide_info": true,
-        "show_navigation": false,
-        "image_height": "650px",
-        "content_width": "small",
-        "image_height_mobile": "500px",
-        "accessibility_info": "Slideshow about our brand",
-        "color_text": "#ffffff",
-        "color_background": "#ffffff",
-        "gradient_background": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffddbf",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 20,
-        "padding_top": 0,
-        "padding_bottom": 32,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": false,
-        "parallax_direction": "vertical"
-      }
-    },
-    "featured_products_list_GXiKAY": {
-      "type": "featured-products-list",
-      "blocks": {
-        "column_96RQBE": {
-          "type": "column",
-          "settings": {
-            "collection": "",
-            "heading": "Games",
-            "heading_tag": "h1",
-            "product": "",
-            "subtitle": ""
-          }
-        },
-        "column_nAjnDA": {
-          "type": "column",
-          "settings": {
-            "collection": "",
-            "heading": "Corporate Gifts",
-            "heading_tag": "h1",
-            "product": "",
-            "subtitle": ""
-          }
-        },
-        "column_3NhTzf": {
-          "type": "column",
-          "settings": {
-            "collection": "",
-            "heading": "",
-            "heading_tag": "h3",
-            "product": "",
-            "subtitle": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_96RQBE",
-        "column_nAjnDA",
-        "column_3NhTzf"
-      ],
-      "disabled": true,
-      "name": "Featured products list",
-      "settings": {
-        "heading": "",
-        "heading_size": "title-md",
-        "heading_tag": "h2",
-        "columns": 3,
-        "image_ratio": "portrait",
-        "image_fit": "contain",
-        "button_label": "Shop now",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "full_width": false,
-        "rounded": false,
-        "divider": false,
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "collection-list": {
-      "type": "collection-list",
-      "blocks": {
-        "collection-1": {
-          "type": "collection",
-          "settings": {
-            "collection": "the-coastal-settlement",
-            "title": "Mini Home Furnitures",
-            "description": "",
-            "overlay_content": true,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-2": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Table and Lightings",
-            "description": "",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-3": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Earphones",
-            "description": "",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-4": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Speakers",
-            "description": "The world’s most immersive sound",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-5": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Accessories",
-            "description": "Optimal condition for years",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-6": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Wireless",
-            "description": "Headphones to enchant instead of entangle",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-7": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Gaming",
-            "description": "Dive into the game with every sound",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection-8": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Limited",
-            "description": "Collection for the exceptional",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        }
-      },
-      "block_order": [
-        "collection-1",
-        "collection-2",
-        "collection-3",
-        "collection-4",
-        "collection-5",
-        "collection-6",
-        "collection-7",
-        "collection-8"
-      ],
-      "custom_css": [
-        ".section::before {background: #eff0f0; background: radial-gradient( ellipse at 0% 100%, rgba(255, 255, 255, 0.7) 10%, rgba(230, 225, 220, 0) 40% ), linear-gradient( to bottom, rgba(232, 232, 232, 0.5) 10%, rgba(176, 168, 160, 0.6) 100% ), linear-gradient(135deg, #eff0f0, 0%, #eff0f0 100%);}"
-      ],
-      "settings": {
-        "card_style": "card",
-        "image_type": "collection",
-        "image_ratio": "square",
-        "show_products_count": true,
-        "show_view_all": false,
-        "columns": 5,
-        "carousel_on_desktop": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "Categories",
-        "heading_size": "title-sm",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 24,
-        "padding_bottom": 48,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "collection_list_pArjCi": {
-      "type": "collection-list",
-      "blocks": {
-        "collection_nzTgpj": {
-          "type": "collection",
-          "settings": {
-            "collection": "the-coastal-settlement",
-            "title": "Mini Home Furnitures",
-            "description": "",
-            "overlay_content": true,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_7PdYjK": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Table and Lightings",
-            "description": "",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_haFecz": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Earphones",
-            "description": "",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_XKHUrF": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Speakers",
-            "description": "The world’s most immersive sound",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_7Nm3fp": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "title": "Accessories",
-            "description": "Optimal condition for years",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_VGpngx": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Wireless",
-            "description": "Headphones to enchant instead of entangle",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_qXiPWx": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Gaming",
-            "description": "Dive into the game with every sound",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_MXfcU7": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "title": "Limited",
-            "description": "Collection for the exceptional",
-            "overlay_content": false,
-            "color_text": "#ffffff",
-            "color_overlay": "#171717",
-            "overlay_opacity": 30
-          }
-        }
-      },
-      "block_order": [
-        "collection_nzTgpj",
-        "collection_7PdYjK",
-        "collection_haFecz",
-        "collection_XKHUrF",
-        "collection_7Nm3fp",
-        "collection_VGpngx",
-        "collection_qXiPWx",
-        "collection_MXfcU7"
-      ],
-      "disabled": true,
-      "settings": {
-        "card_style": "card",
-        "image_type": "collection",
-        "image_ratio": "square",
-        "show_products_count": true,
-        "show_view_all": false,
-        "columns": 3,
-        "carousel_on_desktop": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "The Signature Gift Collection",
-        "heading_size": "title-md",
-        "heading_alignment": "text-center md:items-center",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "#f2f2f2",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 52,
-        "padding_bottom": 24,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "featured-collections": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection-1": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "products": [],
-            "title": "For Her"
-          }
-        },
-        "collection-2": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "products": [],
-            "title": "For Him"
-          }
-        },
-        "collection-3": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "products": [],
-            "title": "A Business Prospect"
-          }
-        },
-        "collection-4": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "products": [],
-            "title": "An Important Someone"
-          }
-        }
-      },
-      "block_order": [
-        "collection-1",
-        "collection-2",
-        "collection-3",
-        "collection-4"
-      ],
-      "name": "A Gift for the right Occasion",
-      "settings": {
-        "product_limit": 6,
-        "columns": 5,
-        "carousel_on_desktop": true,
-        "show_view_all": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "Gifts for All Occasions",
-        "heading_size": "title-sm",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 24,
-        "padding_bottom": 100,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "custom_section_cdN493": {
-      "type": "custom-section",
-      "blocks": {
-        "heading_GDHA4H": {
-          "type": "heading",
-          "name": "t:blocks.heading.name",
-          "settings": {
-            "heading": "Gather and Play",
-            "heading_size": "title-sm",
-            "heading_tag": "h2",
-            "width": "fill",
-            "custom_width": 100,
-            "alignment": "left",
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "alignment_mobile": "left",
-            "effects": "none",
-            "highlighted_text": "text",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "heading_GDHA4H"
-      ],
-      "name": "t:sections.custom-section.name",
-      "settings": {
-        "content_direction": "col",
-        "vertical_on_mobile": true,
-        "content_wrap": false,
-        "horizontal_alignment": "start",
-        "vertical_alignment": "center",
-        "horizontal_alignment_flex_direction_column": "start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page",
-        "section_height": "auto",
-        "section_height_custom": 50,
-        "section_height_mobile": "auto",
-        "section_height_custom_mobile": 50,
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "divider": false,
-        "rounded": false
-      }
-    },
-    "rich_text_CUEgiC": {
-      "type": "rich-text",
-      "blocks": {
-        "text_6a3M9i": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "text_font": "heading",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_line_height": 1.6,
-            "text_letter_spacing": 0,
-            "text_capitalize": false,
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "heading_M4ahfR": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Rich text",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          }
-        }
-      },
-      "block_order": [
-        "text_6a3M9i",
-        "heading_M4ahfR"
-      ],
-      "disabled": true,
-      "name": "t:sections.rich-text.name",
-      "settings": {
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
-        "heading": "",
-        "heading_size": "title-sm",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "small",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 100,
-        "divider": false,
-        "narrow": true,
-        "rounded": false
-      }
-    },
-    "video-with-text-overlay": {
-      "type": "video-with-text-overlay",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Sound. Sculpted.",
-            "heading_size": "title-md",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>A speaker that excites the eye and ear from every angle.</p>",
-            "text_font": "body",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_line_height": 1.6,
-            "text_letter_spacing": 0,
-            "text_capitalize": false,
-            "secondary_color": true,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop Echo Elegance",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
-      "disabled": true,
-      "settings": {
-        "transparent_header": false,
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "description": "",
-        "enable_video_autoplay": true,
-        "enable_video_looping": true,
-        "image_height": "750px",
-        "content_width": "medium",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
-        "video_url_mobile": "",
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-center justify-center",
-        "text_alignment_mobile": "center",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 30,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": true
-      }
-    },
-    "featured-product": {
-      "type": "featured-product",
-      "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "icon": "none",
-            "iwidth": "custom",
-            "icon_width": 20,
-            "text": "{{ section.settings.product.vendor }}",
-            "text_size": "text-base"
-          }
-        },
-        "title": {
-          "type": "title",
-          "settings": {
-            "title_size": "product-title-md",
-            "title_size_mobile": "product-title-sm",
-            "show_price": true,
-            "show_rating": true
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-            "text_size": "text-base"
-          }
-        },
-        "collapsible_tab_cqjneU": {
-          "type": "collapsible_tab",
-          "settings": {
-            "opened": false,
-            "style": "with-border",
-            "icon": "none",
-            "heading": "Collapsible row",
-            "content": "<p></p><p></p>",
-            "page": "",
-            "liquid": "",
-            "text_size": "text-sm"
-          }
-        },
-        "countdown": {
-          "type": "countdown",
-          "settings": {
-            "heading": "Hurry up!",
-            "subheading": "Sale end in:",
-            "color_text": "#e11d48",
-            "color_background": "#fff1f2",
-            "gradient_background": ""
-          }
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "enable_dynamic_variants": true,
-            "show_variant_labels": true,
-            "picker_type": "button",
-            "enable_color_swatches": true,
-            "color_swatch_type": "variant",
-            "size_chart": ""
-          }
-        },
-        "inventory": {
-          "type": "inventory",
-          "settings": {
-            "inventory_threshold": 15,
-            "show_inventory_transfer": true,
-            "show_inventory_quantity": "low",
-            "color_scheme": "accent-1"
-          }
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_quantity_selector": false,
-            "show_price": true,
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false,
-            "enable_back_in_stock": true,
-            "show_back_in_stock_name": true,
-            "show_back_in_stock_phone": true
-          }
-        },
-        "pickup_availability": {
-          "type": "pickup_availability",
-          "settings": {}
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share",
-            "show_help_desk": true,
-            "help_label": "Need help?",
-            "help_page": "",
-            "help_page_external": false
-          }
-        },
-        "text-1": {
-          "type": "text",
-          "settings": {
-            "icon": "truck",
-            "iwidth": "custom",
-            "icon_width": 20,
-            "text": "In stock! Ships within 1-2 business days.",
-            "text_size": "text-sm"
-          }
-        },
-        "text-2": {
-          "type": "text",
-          "settings": {
-            "icon": "headphone",
-            "iwidth": "custom",
-            "icon_width": 20,
-            "text": "90-day risk-free trial",
-            "text_size": "text-sm"
-          }
-        },
-        "text-3": {
-          "type": "text",
-          "settings": {
-            "icon": "award",
-            "iwidth": "custom",
-            "icon_width": 20,
-            "text": "2-Year Warranty",
-            "text_size": "text-sm"
-          }
-        },
-        "text-4": {
-          "type": "text",
-          "settings": {
-            "icon": "box",
-            "iwidth": "custom",
-            "icon_width": 20,
-            "text": "Complimentary shipping & returns",
-            "text_size": "text-sm"
-          }
-        },
-        "read_more": {
-          "type": "read_more",
-          "settings": {}
-        },
-        "spinning_text": {
-          "type": "spinning_text",
-          "settings": {
-            "text": "Featured product"
-          }
-        }
-      },
-      "block_order": [
-        "vendor",
-        "title",
-        "description",
-        "collapsible_tab_cqjneU",
-        "countdown",
-        "variant_picker",
-        "inventory",
-        "buy_buttons",
-        "pickup_availability",
-        "share",
-        "text-1",
-        "text-2",
-        "text-3",
-        "text-4",
-        "read_more",
-        "spinning_text"
-      ],
-      "custom_css": [],
-      "settings": {
-        "product": "luxury-mahjong-set",
-        "heading": "",
-        "heading_size": "title-sm",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "enable_sticky_info": true,
-        "media_size": 50,
-        "gallery_layout": "thumbnail",
-        "thumbnail_position": "beside",
-        "image_ratio": "adapt_first",
-        "image_zoom": "lightbox",
-        "hide_variants": false,
-        "enable_video_autoplay": true,
-        "enable_video_looping": true,
-        "mobile_layout": "full_width",
-        "image_ratio_mobile": "adapt_first",
-        "mobile_thumbnail": false,
-        "padding_top": 80,
-        "padding_bottom": 24,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "image-comparison": {
-      "type": "image-comparison",
-      "blocks": {
-        "image-1": {
-          "type": "image",
-          "settings": {
-            "subheading": "Flow Harmony",
-            "heading": "Gold Tone",
-            "content_position": "end",
-            "color_text": "#ffffff"
-          }
-        },
-        "image-2": {
-          "type": "image",
-          "settings": {
-            "subheading": "Flow Harmony",
-            "heading": "Crimson Shadow",
-            "content_position": "end",
-            "color_text": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "image-1",
-        "image-2"
-      ],
-      "disabled": true,
-      "settings": {
-        "layout": "horizontal",
-        "image_height": "750px",
-        "image_height_mobile": "300px",
-        "heading": "<em>Vibrant Headphone Choices</em>",
-        "heading_size": "title-md",
-        "heading_alignment": "text-center md:items-center",
-        "heading_tag": "h2",
-        "subheading": "Sound in Spectrum",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "text",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "linear-gradient(90deg, rgba(249, 197, 141, 1), rgba(43, 43, 43, 1) 100%)",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 100,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
-    },
-    "rich-text-2": {
-      "type": "rich-text",
-      "disabled": true,
-      "custom_css": [
-        "@media screen and (min-width: 1536px) and (max-width: 1920px) {.collage, .collage .title-wrapper {padding-inline: 0; }}",
-        "@media screen and (min-width: 1920px) {.collage, .collage .title-wrapper {padding-inline: var(--grid-gap); }}"
-      ],
-      "settings": {
-        "text_alignment": "left",
-        "text_alignment_mobile": "left",
-        "heading": "Build your <em>Bundle</em>",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_width": "large",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p>The choice is yours. With our bundle builder, you can select any combination from our range of products. The easiest way to keep everyone happy.</p>",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "scribble",
-        "highlighted_scribble": "squiggle-underline",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 120,
-        "padding_bottom": 52,
-        "divider": false,
-        "narrow": false,
-        "rounded": false
-      }
-    },
-    "product-bundle": {
-      "type": "product-bundle",
-      "disabled": true,
-      "custom_css": [
-        "@media screen and (min-width: 1536px) {.product-bundle {flex: 0 0 25%; } .product-bundle__sidebar {width: 100%; }}",
-        "@media screen and (min-width: 1920px) {.product-bundle-wrapper {padding-inline: calc(var(--grid-gap) * 2); }}"
-      ],
-      "settings": {
-        "collection": "",
-        "products": [],
-        "product_limit": 6,
-        "columns": 3,
-        "columns_mobile": "1",
-        "minimum_quantity": 3,
-        "maximum_quantity": 3,
-        "prevent_duplicate_products": true,
-        "allow_quantity_change": true,
-        "quantity_increment": "1",
-        "quantity_minimum": "1",
-        "quantity_maximum": "",
-        "show_variant_labels": true,
-        "picker_type": "button",
-        "enable_color_swatches": true,
-        "color_swatch_type": "variant",
-        "heading": "Your bundle",
-        "heading_size": "lg:text-5xl text-2xl",
-        "heading_alignment": "text-left",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p>Add at least 3 products to proceed and Save 30%</p>",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
-    },
-    "shop-the-feed": {
-      "type": "shop-the-feed",
-      "blocks": {
-        "feed-1": {
-          "type": "feed",
-          "settings": {
-            "enable_video_autoplay": true,
-            "enable_video_looping": true,
-            "video_on_hover": true,
-            "button_label": "",
-            "button_link": "",
-            "button_external": true,
-            "button_icon": false,
-            "account_name": "@Harmony",
-            "account_description": "We cultivate sonic excellence",
-            "account_button": "Follow",
-            "account_link": "",
-            "account_link_external": false,
-            "color_text": "#ffffff",
-            "color_button_text": "#171717",
-            "color_button_background": "#ffffff",
-            "color_button_gradient": "",
-            "hotspot_color_text_1": "#ffffff",
-            "hotspot_vertical_1": 45,
-            "hotspot_horizontal_1": 25,
-            "hotspot_product_1": "",
-            "hotspot_color_text_2": "#ffffff",
-            "hotspot_vertical_2": 30,
-            "hotspot_horizontal_2": 60,
-            "hotspot_product_2": "",
-            "hotspot_color_text_3": "#ffffff",
-            "hotspot_vertical_3": 60,
-            "hotspot_horizontal_3": 75,
-            "hotspot_product_3": "",
-            "hotspot_color_text_4": "#ffffff",
-            "hotspot_vertical_4": 50,
-            "hotspot_horizontal_4": 50,
-            "hotspot_product_4": ""
-          }
-        },
-        "feed-2": {
-          "type": "feed",
-          "settings": {
-            "enable_video_autoplay": true,
-            "enable_video_looping": true,
-            "video_on_hover": true,
-            "button_label": "",
-            "button_link": "",
-            "button_external": true,
-            "button_icon": false,
-            "account_name": "@Harmony",
-            "account_description": "We cultivate sonic excellence",
-            "account_button": "Follow",
-            "account_link": "",
-            "account_link_external": false,
-            "color_text": "#ffffff",
-            "color_button_text": "#171717",
-            "color_button_background": "#ffffff",
-            "color_button_gradient": "",
-            "hotspot_color_text_1": "#ffffff",
-            "hotspot_vertical_1": 50,
-            "hotspot_horizontal_1": 25,
-            "hotspot_product_1": "",
-            "hotspot_color_text_2": "#ffffff",
-            "hotspot_vertical_2": 40,
-            "hotspot_horizontal_2": 65,
-            "hotspot_product_2": "",
-            "hotspot_color_text_3": "#ffffff",
-            "hotspot_vertical_3": 60,
-            "hotspot_horizontal_3": 75,
-            "hotspot_product_3": "",
-            "hotspot_color_text_4": "#ffffff",
-            "hotspot_vertical_4": 50,
-            "hotspot_horizontal_4": 50,
-            "hotspot_product_4": ""
-          }
-        },
-        "feed-3": {
-          "type": "feed",
-          "settings": {
-            "enable_video_autoplay": true,
-            "enable_video_looping": true,
-            "video_on_hover": true,
-            "button_label": "",
-            "button_link": "",
-            "button_external": true,
-            "button_icon": false,
-            "account_name": "@Harmony",
-            "account_description": "We cultivate sonic excellence",
-            "account_button": "Follow",
-            "account_link": "",
-            "account_link_external": false,
-            "color_text": "#ffffff",
-            "color_button_text": "#171717",
-            "color_button_background": "#ffffff",
-            "color_button_gradient": "",
-            "hotspot_color_text_1": "#ffffff",
-            "hotspot_vertical_1": 45,
-            "hotspot_horizontal_1": 25,
-            "hotspot_product_1": "",
-            "hotspot_color_text_2": "#ffffff",
-            "hotspot_vertical_2": 30,
-            "hotspot_horizontal_2": 70,
-            "hotspot_product_2": "",
-            "hotspot_color_text_3": "#ffffff",
-            "hotspot_vertical_3": 60,
-            "hotspot_horizontal_3": 75,
-            "hotspot_product_3": "",
-            "hotspot_color_text_4": "#ffffff",
-            "hotspot_vertical_4": 50,
-            "hotspot_horizontal_4": 50,
-            "hotspot_product_4": ""
-          }
-        },
-        "feed-4": {
-          "type": "feed",
-          "settings": {
-            "enable_video_autoplay": true,
-            "enable_video_looping": true,
-            "video_on_hover": true,
-            "button_label": "",
-            "button_link": "",
-            "button_external": true,
-            "button_icon": false,
-            "account_name": "@Harmony",
-            "account_description": "We cultivate sonic excellence",
-            "account_button": "Follow",
-            "account_link": "",
-            "account_link_external": false,
-            "color_text": "#ffffff",
-            "color_button_text": "#171717",
-            "color_button_background": "#ffffff",
-            "color_button_gradient": "",
-            "hotspot_color_text_1": "#ffffff",
-            "hotspot_vertical_1": 45,
-            "hotspot_horizontal_1": 25,
-            "hotspot_product_1": "",
-            "hotspot_color_text_2": "#ffffff",
-            "hotspot_vertical_2": 40,
-            "hotspot_horizontal_2": 70,
-            "hotspot_product_2": "",
-            "hotspot_color_text_3": "#ffffff",
-            "hotspot_vertical_3": 60,
-            "hotspot_horizontal_3": 75,
-            "hotspot_product_3": "",
-            "hotspot_color_text_4": "#ffffff",
-            "hotspot_vertical_4": 50,
-            "hotspot_horizontal_4": 50,
-            "hotspot_product_4": ""
-          }
-        },
-        "feed-5": {
-          "type": "feed",
-          "settings": {
-            "enable_video_autoplay": true,
-            "enable_video_looping": true,
-            "video_on_hover": true,
-            "button_label": "",
-            "button_link": "",
-            "button_external": true,
-            "button_icon": false,
-            "account_name": "@Harmony",
-            "account_description": "We cultivate sonic excellence",
-            "account_button": "Follow",
-            "account_link": "",
-            "account_link_external": false,
-            "color_text": "#ffffff",
-            "color_button_text": "#171717",
-            "color_button_background": "#ffffff",
-            "color_button_gradient": "",
-            "hotspot_color_text_1": "#ffffff",
-            "hotspot_vertical_1": 35,
-            "hotspot_horizontal_1": 30,
-            "hotspot_product_1": "",
-            "hotspot_color_text_2": "#ffffff",
-            "hotspot_vertical_2": 50,
-            "hotspot_horizontal_2": 70,
-            "hotspot_product_2": "",
-            "hotspot_color_text_3": "#ffffff",
-            "hotspot_vertical_3": 50,
-            "hotspot_horizontal_3": 50,
-            "hotspot_product_3": "",
-            "hotspot_color_text_4": "#ffffff",
-            "hotspot_vertical_4": 40,
-            "hotspot_horizontal_4": 60,
-            "hotspot_product_4": ""
-          }
-        }
-      },
-      "block_order": [
-        "feed-1",
-        "feed-2",
-        "feed-3",
-        "feed-4",
-        "feed-5"
-      ],
-      "disabled": true,
-      "settings": {
-        "columns": 4,
-        "carousel_on_desktop": true,
-        "image_ratio": "portrait",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "account_name": "@Harmony",
-        "show_vendor": false,
-        "show_price": true,
-        "heading": "Shop the <em>Feed</em>",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "<p>Discover premium audio from our Instagram and shop now.</p>",
-        "button_label": "Follow",
-        "button_link": "",
-        "button_external": true,
-        "button_icon": false,
-        "highlighted_text": "scribble",
-        "highlighted_scribble": "squiggle-underline",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "#fafafa",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 80,
-        "padding_bottom": 100,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "shop-the-look": {
-      "type": "shop-the-look",
-      "blocks": {
-        "product-1": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "color_text": "#ffffff",
-            "vertical": 35,
-            "horizontal": 15,
-            "vertical_mobile": 25,
-            "horizontal_mobile": 25
-          }
-        },
-        "product-2": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "color_text": "#ffffff",
-            "vertical": 65,
-            "horizontal": 38,
-            "vertical_mobile": 75,
-            "horizontal_mobile": 65
-          }
-        },
-        "product-3": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "color_text": "#ffffff",
-            "vertical": 50,
-            "horizontal": 62,
-            "vertical_mobile": 50,
-            "horizontal_mobile": 50
-          }
-        }
-      },
-      "block_order": [
-        "product-1",
-        "product-2",
-        "product-3"
-      ],
-      "name": "Premium Woodworking",
-      "settings": {
-        "heading": "Premium Woodworking",
-        "heading_size": "title-sm",
-        "heading_alignment": "text-center md:items-center",
-        "heading_tag": "h2",
-        "subheading": "Limited in Quantity",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_external": false,
-        "button_icon": true,
-        "highlighted_text": "scribble",
-        "highlighted_scribble": "squiggle-underline",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 30,
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "divider": false,
-        "full_width": false,
-        "rounded": true
-      }
-    },
-    "countdown-timer": {
-      "type": "countdown-timer",
-      "blocks": {
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Get up to 50% off<br/>on waterproof speakers</p>",
-            "text_font": "body",
-            "text_size": "subtext-custom",
-            "text_max_size": 32,
-            "text_line_height": 1.6,
-            "text_letter_spacing": 0,
-            "text_capitalize": false,
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "spacing": {
-          "type": "spacing",
-          "settings": {
-            "height": 24,
-            "height_mobile": 16
-          }
-        },
-        "timer": {
-          "type": "timer",
-          "settings": {
-            "year": "2026",
-            "month": "01",
-            "day": "1",
-            "hour": "03",
-            "minute": "00",
-            "text_font": "heading",
-            "text_size": "title-lg tracking-heading",
-            "message": ""
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Discover sales",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "text",
-        "spacing",
-        "timer",
-        "button"
-      ],
-      "disabled": true,
-      "settings": {
-        "transparent_header": false,
-        "image_height": "750px",
-        "content_width": "medium",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
-        "image_height_mobile": "500px",
-        "content_position_mobile": "items-center justify-center",
-        "text_alignment_mobile": "center",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "#fcd34d",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 30,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": true,
-        "enable_parallax": true,
-        "parallax_direction": "vertical"
-      }
-    },
-    "image_with_text_overlay_6dVkWN": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "subheading_e4ThXG": {
-          "type": "subheading",
-          "disabled": true,
-          "settings": {
-            "subheading": "Add a tagline",
-            "subheading_size": "subtitle-md",
-            "secondary_color": true
-          }
-        },
-        "heading_aBK8C4": {
-          "type": "heading",
-          "settings": {
-            "heading": "<strong>Browse Our Store In Person</strong>",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "stencil",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          }
-        },
-        "button_6nVwj6": {
-          "type": "button",
-          "settings": {
-            "button_label": "Find an Outlet",
-            "button_link": "shopify://pages/outlets",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        },
-        "text_K8Dd4J": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "text_font": "body",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_line_height": 1.6,
-            "text_letter_spacing": 0,
-            "text_capitalize": false,
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_e4ThXG",
-        "heading_aBK8C4",
-        "button_6nVwj6",
-        "text_K8Dd4J"
-      ],
-      "name": "t:sections.image-with-text-overlay.name",
-      "settings": {
-        "transparent_header": false,
-        "image": "shopify://shop_images/outlet.webp",
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-end md:justify-start",
-        "text_alignment": "left",
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#ffffff",
-        "color_button_background": "#080808",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 19,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "parallax_direction": "vertical"
-      }
-    },
-    "scrolling-text-1": {
-      "type": "scrolling-text",
-      "blocks": {
-        "text_9yQVwD": {
-          "type": "text",
-          "settings": {
-            "text": "Welcome to Urban Merchant",
-            "text_size": 56,
-            "text_font": "heading",
-            "highlighted_text": "stencil",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "image_eK6Ty9": {
-          "type": "image",
-          "name": "TCS Logo",
-          "settings": {
-            "image": "shopify://shop_images/TCS-LOGO.avif",
-            "outlet": "",
-            "cafe_name": "The Coastal Settlement",
-            "cafe_address": "200 Netheravon Rd, Singapore 508529",
-            "caption_font": "Dancing Script",
-            "address_font": "",
-            "caption_size": 22,
-            "address_size": 14,
-            "caption_width": 240,
-            "height": 80,
-            "link": "https://urban-merchant.com/collections/the-coastal-settlement",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image_nb9iET": {
-          "type": "image",
-          "name": "Coolies Union Logo",
-          "settings": {
-            "image": "shopify://shop_images/Primary_Logo_black.avif",
-            "outlet": "",
-            "cafe_name": "Coolies' Union",
-            "cafe_address": "9 Duxton Hl, Singapore 089593",
-            "caption_font": "Dancing Script",
-            "address_font": "",
-            "caption_size": 22,
-            "address_size": 14,
-            "caption_width": 0,
-            "height": 96,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "text_TDkL8X": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Welcome to Urban Merchant",
-            "text_size": 56,
-            "text_font": "heading",
-            "highlighted_text": "stencil",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "image_jnj3f9": {
-          "type": "image",
-          "name": "Jiu Zhuang Logo",
-          "settings": {
-            "image": "shopify://shop_images/JZ-logo.webp",
-            "outlet": "",
-            "cafe_name": "Jiu Zhuang",
-            "cafe_address": "6D Dempsey Rd, Singapore 247664",
-            "caption_font": "Dancing Script",
-            "address_font": "",
-            "caption_size": 22,
-            "address_size": 14,
-            "caption_width": 240,
-            "height": 80,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image_NRyHYq": {
-          "type": "image",
-          "name": "Vietnam Harvest Logo",
-          "settings": {
-            "image": "shopify://shop_images/VN-harvest-logo-black.png",
-            "outlet": "",
-            "cafe_name": "Vietnam Harvest",
-            "cafe_address": "246-248, Bùi Viện, Bến Thành, Hồ Chí Minh 70000, Vietnam",
-            "caption_font": "Dancing Script",
-            "address_font": "",
-            "caption_size": 22,
-            "address_size": 14,
-            "caption_width": 240,
-            "height": 68,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "text-1": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<em><strong>Play anything</strong></em>",
-            "text_size": 48,
-            "text_font": "body",
-            "highlighted_text": "stencil",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "text-2": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<em><strong>Day-long comfort</strong></em>",
-            "text_size": 24,
-            "text_font": "body",
-            "highlighted_text": "stencil",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "text_9yQVwD",
-        "image_eK6Ty9",
-        "image_nb9iET",
-        "text_TDkL8X",
-        "image_jnj3f9",
-        "image_NRyHYq",
-        "text-1",
-        "text-2"
-      ],
-      "name": "Outet Location - Scrolling Text",
-      "settings": {
-        "direction": "left",
-        "speed": 20,
-        "grid_horizontal": 70,
-        "enable_twin": false,
-        "enable_parallax": false,
-        "enable_swipe_mobile": false,
-        "fade_edges": true,
-        "fade_width": 2,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "divider": false,
-        "rounded": false
-      }
-    },
-    "testimonials-banner": {
-      "type": "testimonials-banner",
-      "blocks": {
-        "testimonial-1": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "quote",
-            "text": "<p>Harmony Sound's meticulous curation of premium audio tech truly stands out. Their offerings, from headphones to expansive home theaters, consistently raise the bar.</p>",
-            "author": "Nathan Wright, Rolling Stone",
-            "author_info": "",
-            "author_url": "",
-            "image_ratio": "rounded",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "testimonial-2": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "quote",
-            "text": "<p>If there's one name synonymous with unparalleled audio experiences, it's Harmony Sound. They've managed to bridge the gap between luxury and functionality effortlessly.</p>",
-            "author": "Clara Jefferson, Billboard",
-            "author_info": "",
-            "author_url": "",
-            "image_ratio": "rounded",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        },
-        "testimonial-3": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "quote",
-            "text": "<p>Harmony Sound isn't just selling audio equipment; they're curating an experience. Their handpicked selections promise — and deliver — unparalleled sound quality.</p>",
-            "author": "Rebecca Landon, Pitchfork",
-            "author_info": "",
-            "author_url": "",
-            "image_ratio": "rounded",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "testimonial-1",
-        "testimonial-2",
-        "testimonial-3"
-      ],
-      "disabled": true,
-      "settings": {
-        "transparent_header": false,
-        "image_height": "750px",
-        "content_position": "md:items-center md:justify-center",
-        "image_height_mobile": "500px",
-        "content_position_mobile": "items-center justify-center",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 30,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": true,
-        "enable_parallax": true,
-        "parallax_direction": "vertical"
-      }
-    },
-    "scrolling-text-2": {
-      "type": "scrolling-text",
-      "blocks": {
-        "image-1": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-2": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-3": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-4": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-5": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-6": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        },
-        "image-7": {
-          "type": "image",
-          "settings": {
-            "outlet": "",
-            "cafe_name": "",
-            "cafe_address": "",
-            "caption_font": "assistant_n4",
-            "address_font": "",
-            "caption_size": 15,
-            "address_size": 12,
-            "caption_width": 0,
-            "height": 60,
-            "link": "",
-            "accessibility_info": "",
-            "external": false
-          }
-        }
-      },
-      "block_order": [
-        "image-1",
-        "image-2",
-        "image-3",
-        "image-4",
-        "image-5",
-        "image-6",
-        "image-7"
-      ],
-      "disabled": true,
-      "settings": {
-        "direction": "right",
-        "speed": 5,
-        "grid_horizontal": 140,
-        "enable_twin": true,
-        "enable_parallax": true,
-        "enable_swipe_mobile": false,
-        "fade_edges": false,
-        "fade_width": 8,
-        "color_text": "",
-        "color_background": "#fde68a",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "divider": false,
-        "rounded": false
-      }
-    },
-    "blog-posts-collage": {
-      "type": "blog-posts-collage",
-      "disabled": true,
-      "settings": {
-        "blog": "",
-        "post_limit": 3,
-        "show_view_all": true,
-        "image_ratio": "landscape",
-        "show_tags": true,
-        "show_date": true,
-        "show_comments": true,
-        "show_author": false,
-        "show_excerpt": true,
-        "heading": "Latest Stories",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
-    },
-    "countdown_timer_MtciHm": {
-      "type": "countdown-timer",
-      "blocks": {
-        "heading_c6KCBa": {
-          "type": "heading",
-          "settings": {
-            "heading": "New Year Sale",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          }
-        },
-        "timer_4kKK3R": {
-          "type": "timer",
-          "settings": {
-            "year": "2026",
-            "month": "02",
-            "day": "9",
-            "hour": "03",
-            "minute": "00",
-            "text_font": "heading",
-            "text_size": "title-lg tracking-heading",
-            "message": ""
-          }
-        },
-        "button_xRjaTE": {
-          "type": "button",
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style": "primary",
-            "button_size": "md",
-            "button_external": false,
-            "button_icon": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_c6KCBa",
-        "timer_4kKK3R",
-        "button_xRjaTE"
-      ],
-      "disabled": true,
-      "name": "t:sections.countdown-timer.name",
-      "settings": {
-        "transparent_header": false,
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-center md:justify-center",
-        "text_alignment": "center",
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-center justify-center",
-        "text_alignment_mobile": "center",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 70,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true,
-        "parallax_direction": "vertical"
-      }
-    },
-    "images_with_text_overlay_W9irdK": {
-      "type": "images-with-text-overlay",
-      "blocks": {
-        "subheading_Y46UjG": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "Add a tagline",
-            "subheading_size": "subtitle-md",
-            "secondary_color": true
-          }
-        },
-        "heading_wByfyA": {
-          "type": "heading",
-          "settings": {
-            "heading": "Image with text overlay",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle",
-            "highlighted_reveal": false
-          }
-        },
-        "text_Gz6fzU": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "text_font": "body",
-            "text_size": "subtext-md",
-            "text_max_size": 32,
-            "text_line_height": 1.6,
-            "text_letter_spacing": 0,
-            "text_capitalize": false,
-            "secondary_color": false,
-            "highlighted_text": "none",
-            "highlighted_scribble": "circle"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_Y46UjG",
-        "heading_wByfyA",
-        "text_Gz6fzU"
-      ],
-      "disabled": true,
-      "name": "t:sections.images-with-text-overlay.name",
-      "settings": {
-        "transparent_header": false,
-        "image_height": "650px",
-        "content_width": "small",
-        "content_position": "md:items-end md:justify-start",
-        "text_alignment": "left",
-        "image_height_mobile": "auto",
-        "content_position_mobile": "items-end justify-start",
-        "text_alignment_mobile": "left",
-        "color_text": "#ffffff",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "#e0a580",
-        "gradient_highlight": "",
-        "color_button_text": "#171717",
-        "color_button_background": "#ffffff",
-        "color_button_gradient": "",
-        "color_overlay": "#171717",
-        "overlay_opacity": 100,
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "divider": false,
-        "full_width": true,
-        "rounded": false,
-        "enable_parallax": true
-      }
-    }
-  },
-  "order": [
-    "slideshow",
-    "featured_products_list_GXiKAY",
-    "collection-list",
-    "collection_list_pArjCi",
-    "featured-collections",
-    "custom_section_cdN493",
-    "rich_text_CUEgiC",
-    "video-with-text-overlay",
-    "featured-product",
-    "image-comparison",
-    "rich-text-2",
-    "product-bundle",
-    "shop-the-feed",
-    "shop-the-look",
-    "countdown-timer",
-    "image_with_text_overlay_6dVkWN",
-    "scrolling-text-1",
-    "testimonials-banner",
-    "scrolling-text-2",
-    "blog-posts-collage",
-    "countdown_timer_MtciHm",
-    "images_with_text_overlay_W9irdK"
-  ]
+	"sections": {
+		"gs_hero_z9BKMH": {
+			"type": "gs-hero",
+			"name": "Hero banner",
+			"settings": {
+				"mediaType": "image",
+				"imgClickable": false,
+				"videoLoop": true,
+				"videoMute": true,
+				"videoAutoplay": true,
+				"clickToPlay": true,
+				"playPause": true,
+				"cropVideo": false,
+				"heroHeight": "var(--heroHeight-f)",
+				"title": "Hero heading",
+				"headingTag": "h1",
+				"contentPosition": "center between",
+				"contentDirection": "row",
+				"textAlignment": "left",
+				"contentPositionMob": "center between",
+				"contentDirectionMob": "column",
+				"textAlignmentMob": "center",
+				"heroMetaH1hasBg": false,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_featured_products_bVFLHK": {
+			"type": "gs-featured-products",
+			"name": "Featured products",
+			"settings": {
+				"heading": "Featured products",
+				"url": "",
+				"product_list": [],
+				"horizontalScroller": "none",
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_marquee_nNYf3K": {
+			"type": "gs-marquee",
+			"name": "Scrolling text",
+			"settings": {
+				"marqueeText": "Announce something here",
+				"marqueeLink": "",
+				"marqueeDirection": "false",
+				"marqueeSpeeds": 40,
+				"marqueePause": true,
+				"font_size": 3,
+				"font_size_mob": 3,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_hero_multicolumn_WLA4p9": {
+			"type": "gs-hero-multicolumn",
+			"blocks": {
+				"media_EzVpwE": {
+					"type": "media",
+					"settings": {
+						"mediaType": "image",
+						"videoLoop": false,
+						"videoMute": true,
+						"videoAutoplay": false,
+						"clickToPlay": true,
+						"playPause": false,
+						"title": "Your hero heading",
+						"url": "",
+						"contentPosition": "top left",
+						"global_color_scheme": true,
+						"color_scheme": "coretex-1",
+						"has_bg": false
+					}
+				},
+				"media_339Pnd": {
+					"type": "media",
+					"settings": {
+						"mediaType": "video",
+						"videoLoop": false,
+						"videoMute": true,
+						"videoAutoplay": false,
+						"clickToPlay": true,
+						"playPause": false,
+						"title": "Your hero heading",
+						"url": "",
+						"contentPosition": "top left",
+						"global_color_scheme": true,
+						"color_scheme": "coretex-1",
+						"has_bg": false
+					}
+				}
+			},
+			"block_order": ["media_EzVpwE", "media_339Pnd"],
+			"name": "Hero multicolumn",
+			"settings": {
+				"columns": "2",
+				"columns_s": "1",
+				"uniform_media": true,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_logolist_pYL86L": {
+			"type": "gs-logolist",
+			"blocks": {
+				"logo_image_NxmeiE": {
+					"type": "logo_image",
+					"settings": {
+						"link": "",
+						"newTab": false
+					}
+				},
+				"logo_image_kRybb3": {
+					"type": "logo_image",
+					"settings": {
+						"link": "",
+						"newTab": false
+					}
+				},
+				"logo_image_yKmKnY": {
+					"type": "logo_image",
+					"settings": {
+						"link": "",
+						"newTab": false
+					}
+				},
+				"logo_image_tKxChp": {
+					"type": "logo_image",
+					"settings": {
+						"link": "",
+						"newTab": false
+					}
+				},
+				"logo_image_UBYtXD": {
+					"type": "logo_image",
+					"settings": {
+						"link": "",
+						"newTab": false
+					}
+				}
+			},
+			"block_order": ["logo_image_NxmeiE", "logo_image_kRybb3", "logo_image_yKmKnY", "logo_image_tKxChp", "logo_image_UBYtXD"],
+			"name": "Logo list",
+			"settings": {
+				"heading": "",
+				"alignment": "left",
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_reviews_aaj4Gi": {
+			"type": "gs-reviews",
+			"blocks": {
+				"text_tdmNiY": {
+					"type": "text",
+					"settings": {
+						"name": "Testimonial name",
+						"review": "<p>Review text</p>"
+					}
+				},
+				"text_AVxiDX": {
+					"type": "text",
+					"settings": {
+						"name": "Testimonial name",
+						"review": "<p>Review text</p>"
+					}
+				}
+			},
+			"block_order": ["text_tdmNiY", "text_AVxiDX"],
+			"name": "Testimonials",
+			"settings": {
+				"heading": "Testimonials",
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_hero_BGVmU7": {
+			"type": "gs-hero",
+			"name": "Hero banner",
+			"settings": {
+				"mediaType": "image",
+				"imgClickable": false,
+				"videoLoop": true,
+				"videoMute": true,
+				"videoAutoplay": true,
+				"clickToPlay": true,
+				"playPause": true,
+				"cropVideo": false,
+				"heroHeight": "var(--heroHeight-f)",
+				"title": "Hero heading",
+				"headingTag": "h2",
+				"content": "",
+				"cta": "Shop more",
+				"url": "",
+				"contentPosition": "center between",
+				"contentDirection": "row",
+				"textAlignment": "left",
+				"contentPositionMob": "center between",
+				"contentDirectionMob": "column",
+				"textAlignmentMob": "center",
+				"heroMetaH1hasBg": false,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_featured_collection_7Ykayd": {
+			"type": "gs-featured-collection",
+			"name": "Featured collection",
+			"settings": {
+				"homeCollection": "",
+				"show_heading": true,
+				"howmany": 3,
+				"horizontalScroller": "none",
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_hero_multicolumn_Bw3pgM": {
+			"type": "gs-hero-multicolumn",
+			"blocks": {
+				"media_TWnwEh": {
+					"type": "media",
+					"settings": {
+						"mediaType": "image",
+						"videoLoop": false,
+						"videoMute": true,
+						"videoAutoplay": false,
+						"clickToPlay": true,
+						"playPause": false,
+						"title": "Your hero heading",
+						"url": "",
+						"contentPosition": "top left",
+						"global_color_scheme": true,
+						"color_scheme": "coretex-1",
+						"has_bg": false
+					}
+				},
+				"media_hWYhMe": {
+					"type": "media",
+					"settings": {
+						"mediaType": "video",
+						"videoLoop": false,
+						"videoMute": true,
+						"videoAutoplay": false,
+						"clickToPlay": true,
+						"playPause": false,
+						"title": "Your hero heading",
+						"url": "",
+						"contentPosition": "top left",
+						"global_color_scheme": true,
+						"color_scheme": "coretex-1",
+						"has_bg": false
+					}
+				}
+			},
+			"block_order": ["media_TWnwEh", "media_hWYhMe"],
+			"name": "Hero multicolumn",
+			"settings": {
+				"columns": "2",
+				"columns_s": "1",
+				"uniform_media": true,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_blog_eYTFKn": {
+			"type": "gs-blog",
+			"name": "Blog posts",
+			"settings": {
+				"blog": "news",
+				"post_limit": 3,
+				"show_image": true,
+				"show_date": true,
+				"show_title": true,
+				"show_excerpt": false,
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		},
+		"gs_faqs_Krm6kW": {
+			"type": "gs-faqs",
+			"blocks": {
+				"question_aTrggf": {
+					"type": "question",
+					"settings": {
+						"title": "Question",
+						"answer": "<p>Answer</p>",
+						"expandAnswer": false
+					}
+				},
+				"question_RUhhkx": {
+					"type": "question",
+					"settings": {
+						"title": "Question",
+						"answer": "<p>Answer</p>",
+						"expandAnswer": false
+					}
+				},
+				"question_xa6pPa": {
+					"type": "question",
+					"settings": {
+						"title": "Question",
+						"answer": "<p>Answer</p>",
+						"expandAnswer": false
+					}
+				}
+			},
+			"block_order": ["question_aTrggf", "question_RUhhkx", "question_xa6pPa"],
+			"name": "FAQ",
+			"settings": {
+				"heading": "Frequently Asked Questions",
+				"all": "View all FAQ",
+				"link": "",
+				"global_color_scheme": true,
+				"color_scheme": "coretex-1"
+			}
+		}
+	},
+	"order": ["gs_hero_z9BKMH", "gs_featured_products_bVFLHK", "gs_marquee_nNYf3K", "gs_hero_multicolumn_WLA4p9", "gs_logolist_pYL86L", "gs_reviews_aaj4Gi", "gs_hero_BGVmU7", "gs_featured_collection_7Ykayd", "gs_hero_multicolumn_Bw3pgM", "gs_blog_eYTFKn", "gs_faqs_Krm6kW"]
 }

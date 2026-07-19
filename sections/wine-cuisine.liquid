@@ -1,0 +1,123 @@
+{%- comment -%}
+    "Pairs with your table" — cuisine cross-sell for wine product pages.
+    Reads the SHOP-level JSON metafield pairing.cuisine_guide, shows every
+    cuisine category whose recommended_wines include the current product,
+    and cross-sells the category's OTHER recommended wines.
+    Renders nothing on non-wine products or when the product appears in no
+    category, so it's safe to keep in the product template permanently.
+{%- endcomment -%}
+
+{%- liquid
+    assign guide = shop.metafields.pairing.cuisine_guide.value
+    assign is_wine = false
+    if product.metafields.wine.producer.value != blank or product.metafields.wine.vintage.value != blank or product.metafields.wine.varietal.value != blank
+        assign is_wine = true
+    endif
+-%}
+
+{%- if guide and is_wine -%}
+{%- capture cuisine_html -%}
+    {%- for cat in guide -%}
+        {%- liquid
+            assign data = cat[1]
+            assign in_cat = false
+            for rw in data.recommended_wines
+                if rw.product_handle == product.handle
+                    assign in_cat = true
+                endif
+            endfor
+        -%}
+        {%- if in_cat -%}
+            {%- capture cat_title -%}
+                {%- assign words = cat[0] | split: '_' -%}
+                {%- for w in words %}{{ w | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor -%}
+            {%- endcapture -%}
+            <article class="wine-cuisine__cat">
+                <header>
+                    <h3>{{ cat_title }}</h3>
+                    {%- if data.dish.size > 0 -%}
+                        <ul class="wine-cuisine__dishes" role="list">
+                            {%- for d in data.dish -%}<li>{{ d }}</li>{%- endfor -%}
+                        </ul>
+                    {%- endif -%}
+                </header>
+                {%- if data.pairing_strategy != blank -%}
+                    <p class="wine-cuisine__strategy">{{ data.pairing_strategy }}</p>
+                {%- endif -%}
+                {%- if data.honest_note != blank -%}
+                    <p class="wine-cuisine__note">{{ data.honest_note }}</p>
+                {%- endif -%}
+
+                {%- capture other_wines -%}
+                    {%- for rw in data.recommended_wines -%}
+                        {%- unless rw.product_handle == product.handle -%}
+                            {%- assign p = all_products[rw.product_handle] -%}
+                            {%- if p != empty -%}
+                                <li class="wine-cuisine__card">
+                                    <a href="{{ p.url }}" class="no-style">
+                                        {%- if p.featured_image -%}
+                                            <img
+                                                src="{{ p.featured_image | image_url: width: 300 }}"
+                                                srcset="{{ p.featured_image | image_url: width: 300 }} 1x, {{ p.featured_image | image_url: width: 600 }} 2x"
+                                                alt="{{ p.featured_image.alt | default: p.title | escape }}"
+                                                width="150" height="{{ 150 | divided_by: p.featured_image.aspect_ratio | round }}"
+                                                loading="lazy">
+                                        {%- endif -%}
+                                        <span>
+                                            <span class="wine-cuisine__cardtitle">{{ p.title }}</span>
+                                            {%- if rw.style != blank -%}<span class="wine-cuisine__style">{{ rw.style }}</span>{%- endif -%}
+                                            <span class="wine-cuisine__price">{{ p.price | money }}</span>
+                                        </span>
+                                    </a>
+                                    {%- if rw.rationale != blank -%}<p class="wine-cuisine__rationale">{{ rw.rationale }}</p>{%- endif -%}
+                                </li>
+                            {%- endif -%}
+                        {%- endunless -%}
+                    {%- endfor -%}
+                {%- endcapture -%}
+                {%- if other_wines != blank -%}
+                    <ul class="wine-cuisine__cards" role="list">{{ other_wines }}</ul>
+                {%- endif -%}
+            </article>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- if cuisine_html != blank -%}
+    {%- render 'inc-stylesheet', src: 'wine-product.css', loading: 'defer' -%}
+    <section class="wine-cuisine">
+        <div class="wine-cuisine__inner">
+            {%- if section.settings.heading != blank -%}
+                <h2>{{ section.settings.heading }}</h2>
+            {%- endif -%}
+            {{ cuisine_html }}
+        </div>
+    </section>
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Wine cuisine pairings",
+  "disabled_on": { "groups": ["header", "footer", "aside"] },
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pairs with your table"
+    },
+    {
+      "type": "paragraph",
+      "content": "Reads the shop metafield pairing.cuisine_guide (JSON) and shows the cuisine categories that recommend this wine, plus the other wines from those categories."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wine cuisine pairings",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

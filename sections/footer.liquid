@@ -1,482 +1,514 @@
-<style>
-  #shopify-section-{{ section.id }} {
-    --section-padding-top: {{ section.settings.padding_top }}px;
-    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-    {%- render 'section-variables', section: section -%}
-  }
-</style>
+<footer {% unless section.settings.global_color_scheme %}color-scheme="{{ section.settings.color_scheme }}"{% endunless %}>
+    <x-flex direction-s="column" wrap="wrap">
+        {%- for block in section.blocks -%}
+            {%- case block.type -%}
+                {%- when 'liquid' -%}
+                    <x-cell id="f-liquid-{{ block.id }}" class="hasb" data-fullwidth="{{ block.settings.fullwidth }}" {{ block.shopify_attributes }}>
+                        <div class="rte">{{ block.settings.liquid }}</div>
+                    </x-cell>
+                {%- when 'image' -%}
+                    <x-cell id="f-image" class="hasb" data-fullwidth="{{ block.settings.fullwidth }}" {{ block.shopify_attributes }}>
+                        <x-flex ai="center" {{ block.settings.alignment | replace: 'left', 'start' | replace: 'right', 'end' | prepend: 'jc="' | append: '"' }} class="image" style="--_imgSize:{% if block.settings.image_fullwidth %}100%{% else %}{{ block.settings.size | append: 'px' }}{% endif %};">
+                            {%- liquid 
+                            	assign img = block.settings.image
+                                assign width = block.settings.size
+                            	render 'inc-img' img: img, loading: 'lazy', fetchpriority: 'low', fallback: true, width: width
+                            -%}
+                        </x-flex>
+                    </x-cell>
+                {%- when 'motto' -%}
+                    <x-cell id="f-motto" class="hasb" data-fullwidth="{{ block.settings.fullwidth }}" {{ block.shopify_attributes }}>
+                        <div class="mpti rte">{{ block.settings.motto }}</div>
+                    </x-cell>
+                {%- when 'newsletter' -%}
+                    <x-cell id="f-newsletter" class="hasb" data-fullwidth="{{ block.settings.fullwidth }}" {{ block.shopify_attributes }}>
+                        <x-flex direction="column">
+                            <x-cell>
+                                <p>{{ block.settings.footerNewsletterTitle }}</p>
+                            </x-cell>
+                            <x-cell>{%- render 'global-newsletter', class: 'footer-newsletter', location: 'footer' -%}</x-cell>
+                        </x-flex>
+                    </x-cell>
+                {%- when 'menu' -%}
+                    <x-cell
+                        id="f-links"
+                        class="hasb"
+                        data-fullwidth="{{ block.settings.fullwidth }}"
+                        data-multicolumn="{{ block.settings.multicolumn }}"
+                        data-nested="{{ block.settings.show_nested }}"
+                        {{ block.shopify_attributes }}
+                    >
+                       <x-flex class="f-links" jc="{{ block.settings.alignment_desktop | replace: 'left', 'start' | replace: 'right', 'end' }}" jc-s="{{ block.settings.alignment_mobile | replace: 'left', 'start' | replace: 'right', 'end' }}">
+                                {%- liquid
+                                    # Footer Menu Logic
+                                    # - Supports flat (single-level) and nested (two-level) menu structures
+                                    # - Multi-column layout with configurable columns (max 3)
+                                    # - Groups standalone links when in nested mode
 
-{%- liquid
-  assign enable_footer_info = false
-  if section.settings.enable_newsletter or section.settings.show_social or shop.features.follow_on_shop? and section.settings.enable_follow_on_shop
-    assign enable_footer_info = true
-  endif
--%}
+                                    assign menu_links = linklists[block.settings.menu].links
+                                    assign show_nested = false
+                                    assign columns = 1
+                                    assign has_top_level_links = false
+                                    assign has_nested_items = false
+                                    assign element = 'x-flex'
 
-<div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded{% endif %}"{% if section.settings.enable_parallax %} is="footer-parallax"{% endif %}>
-  <div class="footer{% if enable_footer_info %}{% if section.settings.invert_newsletter_others %} footer--inverted{% endif %}{% else %} footer--no-info{% endif %} page-width{% if section.settings.full_width %} page-width--full{% endif %} relative grid" role="region" aria-label="Footer">
-    {%- if section.blocks.size > 0 -%}
-      <div class="footer__left flex flex-col md:flex-row gap-10">
-        {%- liquid
-          assign block = section.blocks | where: "type", "logo_social" | first
-          if block
-            render 'footer-logo', block: block
-          endif
-        -%}
+                                    # Calculate columns and determine display mode
+                                    if block.settings.multicolumn == true
+                                        assign element = 'x-grid'
 
-        <div class="footer__accordions flex flex-wrap flex-col md:flex-row md:grow md:gap-12">
-          {%- liquid
-            for block in section.blocks
-              case block.type
-                when 'link_list'
-                  render 'footer-menu', block: block
+                                        if block.settings.show_nested == true
+                                            # Count nested items and check for standalone links
+                                            assign columns = 0
+                                            for link in menu_links
+                                                if link.links.size > 0
+                                                    assign has_nested_items = true
+                                                    assign columns = columns | plus: 1
+                                                else
+                                                    assign has_top_level_links = true
+                                                endif
+                                            endfor
 
-                when 'text'
-                  render 'footer-text', block: block
+                                            # If nested items exist, enable nested mode and calculate final column count
+                                            if has_nested_items == true
+                                                assign show_nested = true
+                                                if has_top_level_links == true
+                                                    assign columns = columns | plus: 1
+                                                endif
+                                                # Cap at 4 columns maximum to prevent layout breaking
+                                                if columns > 4
+                                                    assign columns = 4
+                                                endif
+                                            else
+                                                # No nested items found, fall back to flat multi-column layout
+                                                assign total_links = menu_links.size
+                                                if total_links <= 5
+                                                    assign columns = 1
+                                                else
+                                                    assign columns = total_links | divided_by: 3 | plus: 1
+                                                endif
+                                                # Cap at 4 columns maximum to prevent layout breaking
+                                                if columns > 4
+                                                    assign columns = 4
+                                                endif
+                                            endif
+                                        else
+                                            # Flat menu with multi-column layout
+                                            assign total_links = menu_links.size
+                                            if total_links <= 5
+                                                assign columns = 1
+                                            else
+                                                assign columns = total_links | divided_by: 3 | plus: 1
+                                            endif
+                                            # Cap at 4 columns maximum to prevent layout breaking
+                                            if columns > 4
+                                                assign columns = 4
+                                            endif
+                                        endif
+                                    endif
+                                -%}
 
-                when 'brand_information'
-                  render 'footer-contact', block: block
-              endcase
-            endfor
-          -%}
-        </div>
-      </div>
-    {%- endif -%}
+                                {%- # Nested menu: parent links as titles with child links beneath -%}
+                                {%- if show_nested == true -%}
+                                    <x-grid columns="{{ columns }}" columns-s="2">
+                                        {%- # Render parent links with children first -%}
+                                        {%- for link in menu_links -%}
+                                            {%- if link.links.size > 0 -%}
+                                                <x-cell>
+                                                    <h3 class="h6"><a href="{{ link.url }}" class="no-style text-bold">{{ link.title }}</a></h3>
+                                                    <ul class="no-style">
+                                                        {%- for child_link in link.links -%}
+                                                            <li>
+                                                                <a href="{{ child_link.url }}" class="no-style">{{ child_link.title }}</a>
+                                                            </li>
+                                                        {%- endfor -%}
+                                                    </ul>
+                                                </x-cell>
+                                            {%- endif -%}
+                                        {%- endfor -%}
 
-    {%- if section.settings.enable_newsletter or section.settings.show_social or shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-      <div class="footer__right grid gap-10">
-        {%- if section.settings.enable_newsletter -%}
-          <div class="footer__newsletter grid gap-6">
-            {%- if section.settings.newsletter_logo -%}
-              <p class="footer__logo leading-none">
-                <a href="{{ routes.root_url }}">
-                  <span class="sr-only">{{ shop.name }}</span>
-                  {%- capture sizes -%}{{ section.settings.newsletter_logo_height | times: section.settings.newsletter_logo.aspect_ratio }}px{%- endcapture -%}
-                  {%- capture widths -%}{{ section.settings.newsletter_logo_height | times: section.settings.newsletter_logo.aspect_ratio }}, {{ section.settings.newsletter_logo_height | times: section.settings.newsletter_logo.aspect_ratio | times: 2 | at_most: section.settings.newsletter_logo.width }}{%- endcapture -%}
-                  {%- capture style -%}--image-width: {{ section.settings.newsletter_logo_height | times: section.settings.newsletter_logo.aspect_ratio }}px; --image-height: {{ section.settings.newsletter_logo_height }}px;{%- endcapture -%}
-                  {{- section.settings.newsletter_logo | image_url: width: section.settings.newsletter_logo.width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, style: style, preload: true, is: 'lazy-image' -}}
-                </a>
-              </p>
-            {%- endif -%}
+                                        {%- # Group standalone links (no children) in last column -%}
+                                        {%- if has_top_level_links == true -%}
+                                            <x-cell>
+                                                <ul class="no-style">
+                                                    {%- for link in menu_links -%}
+                                                        {%- if link.links.size == 0 -%}
+                                                            <li>
+                                                                <a href="{{ link.url }}" class="no-style">{{ link.title }}</a>
+                                                            </li>
+                                                        {%- endif -%}
+                                                    {%- endfor -%}
+                                                </ul>
+                                            </x-cell>
+                                        {%- endif -%}
+                                    </x-grid>
 
-            <p class="h3 text-xl {{ section.settings.newsletter_heading_size }} leading-none tracking-none font-medium lg:font-heading">{{ section.settings.newsletter_heading | escape }}</p>
-            {%- render 'newsletter-form', section_id: section.id, context: 'footer' -%}
+                                {%- else -%}
+                                    {%- # Flat menu: all links at same level -%}
+                                    <{{ element }} wrap="wrap" columns="{{ columns }}" columns-s="2">
+                                        {%- for link in menu_links -%}
+                                            <x-cell>
+                                                <a href="{{ link.url }}" class="no-style">{{ link.title }}</a>
+                                            </x-cell>
+                                        {%- endfor -%}
+                                    </{{ element }}>
+                                {%- endif -%}
+                        </x-flex>
+                    </x-cell>
 
-            {%- if section.settings.newsletter_text != blank -%}
-              <div class="rte text-sm leading-tight">{{ section.settings.newsletter_text }}</div>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
+                {%- when 'legalLinks' -%}
+                    <x-cell
+                            id="f-links"
+                            class="hasb"
+                            data-fullwidth="{{ block.settings.fullwidth }}"
+                            data-multicolumn="{{ block.settings.multicolumn }}"
+                            {{ block.shopify_attributes }}
+                        >
+                        <x-flex class="f-links" jc="{{ block.settings.alignment_desktop | replace: 'left', 'start' | replace: 'right', 'end' }}" jc-s="{{ block.settings.alignment_mobile | replace: 'left', 'start' | replace: 'right', 'end' }}">
+                            <x-cell>
+                            <ul class="no-style">
+                                {%- if block.settings.legalMenu != null -%}
+                                    {%- assign linklist = block.settings.legalMenu -%}
+                                    {%- for link in linklists[linklist].links -%}
+                                        <li><a href="{{ link.url }}" class="no-style">{{ link.title }}</a></li>
+                                    {%- endfor -%}
+                                {%- else -%}
+                                    {%- for policy in shop.policies -%}
+                                    {%- if policy != blank -%}
+                                        <li><a href="{{ policy.url }}" class="no-style">{{ policy.title }}</a></li>
+                                    {%- endif -%}
+                                    {%- endfor -%}
+                                {%- endif -%}
+                            </ul>
+                            </x-cell>
+                        </x-flex>
+                    </x-cell>
+                {%- when 'socials' -%}
+                    {%- capture social_items -%}{%- render 'global-social' -%}{%- endcapture -%}
+                    {%- assign social_items = social_items | strip -%}
+                    {%- assign has_follow_on_shop = false -%}
+                    {%- if shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+                        {%- assign has_follow_on_shop = true -%}
+                    {%- endif -%}
+                    {%- if social_items != blank or has_follow_on_shop -%}
+                    <x-cell id="f-socials" class="ssocialss" data-fullwidth="{{ block.settings.fullwidth }}" {{ block.shopify_attributes }}>
+                        <ul
+                            class="foosocial mob-scroll no-style{% if settings.iconsTrue == true %} iconstrue{% endif %}"
+                            jc="{{ block.settings.alignment_desktop | replace: 'left', 'start' | replace: 'right', 'end' }}"
+                            jc-s="{{ block.settings.alignment_mobile | replace: 'left', 'start' | replace: 'right', 'end' }}"
+                        >
+                            {{ social_items }}
 
-        {%- if section.settings.show_social -%}
-          <div class="footer__socials flex align-self-end justify-start md:justify-end xl:justify-start">
-            {%- render 'social-icons', size: 'lg', gap: '7' -%}
-          </div>
-        {%- endif -%}
-
-        {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-          <div class="follow-on-shop">
-            {{- shop | login_button: action: 'follow' -}}
-          </div>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
-  </div>
-
-  {%- if section.settings.enable_parallax -%}
-    <parallax-overlay class="footer-overlay hidden md:block z-20 absolute left-0 top-0 w-full pointer-events-none" data-target="height" data-start="100%" data-stop="0%"></parallax-overlay>
-  {%- endif -%}
-</div>
-
+                            {%- if has_follow_on_shop -%}
+                                <li class="follow-on-shop">{{ shop | login_button: action: 'follow' }}</li>
+                            {%- endif -%}
+                        </ul>
+                    </x-cell>
+                    {%- endif -%}
+            {%- endcase -%}
+        {%- endfor -%}
+    </x-flex>
+</footer>
+ 
 {% schema %}
 {
-  "name": "t:sections.footer.name",
-  "max_blocks": 12,
+  "name": "Footer",
+  "class": "main-footer",
   "settings": [
     {
-      "type": "checkbox",
-      "id": "invert_newsletter_others",
-      "default": false,
-      "label": "t:sections.footer.settings.invert_newsletter_others.label"
-    },
-    {
       "type": "header",
-      "content": "t:sections.footer.settings.header__newsletter.content",
-      "info": "t:sections.footer.settings.header__newsletter.info"
+      "content": "Appearance"
     },
     {
-      "type": "checkbox",
-      "id": "enable_newsletter",
-      "default": true,
-      "label": "t:sections.footer.settings.enable_newsletter.label"
+        "type": "checkbox",
+        "id": "global_color_scheme",
+        "label": "Use global color scheme",
+        "default": true
     },
     {
-      "visible_if": "{{ section.settings.enable_newsletter == true }}",
-      "type": "text",
-      "id": "newsletter_heading",
-      "default": "Subscribe to our emails",
-      "label": "t:sections.global.settings.heading.label"
-    },
-    {
-      "visible_if": "{{ section.settings.enable_newsletter == true }}",
-      "type": "select",
-      "id": "newsletter_heading_size",
-      "options": [
-        {
-          "value": "md:title-sm",
-          "label": "t:sections.global.settings.heading_size.options__1.label"
-        },
-        {
-          "value": "md:title-md",
-          "label": "t:sections.global.settings.heading_size.options__2.label"
-        },
-        {
-          "value": "md:title-lg",
-          "label": "t:sections.global.settings.heading_size.options__3.label"
-        },
-        {
-          "value": "md:title-xl",
-          "label": "t:sections.global.settings.heading_size.options__4.label"
-        }
-      ],
-      "default": "md:title-lg",
-      "label": "t:sections.global.settings.heading_size.label"
-    },
-    {
-      "visible_if": "{{ section.settings.enable_newsletter == true }}",
-      "type": "richtext",
-      "id": "newsletter_text",
-      "label": "t:sections.global.settings.text.label",
-      "info": "t:sections.global.settings.optional.label"
-    },
-    {
-      "visible_if": "{{ section.settings.enable_newsletter == true }}",
-      "type": "image_picker",
-      "id": "newsletter_logo",
-      "label": "t:sections.footer.settings.newsletter_logo.label"
-    },
-    {
-      "visible_if": "{{ section.settings.enable_newsletter == true and section.settings.newsletter_logo != blank }}",
-      "type": "range",
-      "id": "newsletter_logo_height",
-      "label": "t:sections.footer.settings.newsletter_logo_height.label",
-      "default": 50,
-      "min": 20,
-      "max": 120,
-      "step": 1,
-      "unit": "px"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.settings.header__social.content",
-      "info": "t:sections.footer.settings.header__social.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_social",
-      "default": true,
-      "label": "t:sections.footer.settings.show_social.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.settings.header__follow.content",
-      "info": "t:sections.footer.settings.header__follow.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_follow_on_shop",
-      "default": true,
-      "label": "t:sections.footer.settings.enable_follow_on_shop.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.settings.header__colors.content",
-      "info": "t:sections.global.settings.header__colors.info"
-    },
-    {
-      "type": "color",
-      "id": "color_text",
-      "label": "t:sections.global.settings.color_text.label",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "color_background",
-      "label": "t:sections.global.settings.color_background.label",
-      "default": "#1f1f1f"
-    },
-    {
-      "type": "color_background",
-      "id": "gradient_background",
-      "label": "t:sections.global.settings.gradient_background.label"
-    },
-    {
-      "type": "color",
-      "id": "color_button_text",
-      "label": "t:sections.global.settings.color_button_text.label",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "color_button_background",
-      "label": "t:sections.global.settings.color_button_background.label",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color_background",
-      "id": "color_button_gradient",
-      "label": "t:sections.global.settings.color_button_gradient.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.settings.header__section.content"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.global.settings.padding_top.label",
-      "default": 72
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.global.settings.padding_bottom.label",
-      "default": 72
-    },
-    {
-      "type": "checkbox",
-      "id": "divider",
-      "label": "t:sections.global.settings.divider.label",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "t:sections.global.settings.full_width.label",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "rounded",
-      "default": false,
-      "label": "t:sections.global.settings.rounded.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_parallax",
-      "label": "t:sections.global.settings.enable_parallax.label",
-      "default": true
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Color scheme",
+        "default": "coretex-1",
+        "visible_if": "{{ section.settings.global_color_scheme == false }}"
     }
   ],
   "blocks": [
     {
-      "type": "logo_social",
-      "name": "t:sections.footer.blocks.logo_social.name",
+      "type": "liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+            "type": "liquid",
+            "id": "liquid",
+            "label": "Custom Liquid"
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
       "limit": 1,
       "settings": [
         {
-          "type": "image_picker",
-          "id": "logo",
-          "label": "t:sections.footer.blocks.logo_social.settings.logo.label"
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
         },
         {
-          "type": "range",
-          "id": "logo_height",
-          "label": "t:sections.footer.blocks.logo_social.settings.logo_height.label",
-          "default": 50,
-          "min": 20,
-          "max": 120,
-          "step": 1,
-          "unit": "px"
+            "type": "checkbox",
+            "id": "image_fullwidth",
+            "label": "Full width",
+            "default": true
         },
         {
-          "type": "checkbox",
-          "id": "show_social",
-          "default": false,
-          "label": "t:sections.footer.settings.show_social.label"
+            "type": "range",
+            "id": "size",
+            "label": "Size",
+            "min": 20,
+            "max": 300,
+            "step": 5,
+            "unit": "px",
+            "default": 100,
+            "visible_if": "{{ block.settings.image_fullwidth == false }}"
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment",
+            "label": "Alignment",
+            "default": "left"
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Footer newsletter",
+          "info": "Subscribers will be added to your “accepts marketing” [customer list.](/admin/customers?query=&accepts_marketing=1)"
+        },
+        {
+          "type": "text",
+          "id": "footerNewsletterTitle",
+          "label": "Heading",
+          "default": "Get 10% off your next purchase. Subscribe to our newsletter."
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "limit": 1,
+      "settings": [
+        {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu",
+            "default": "footer",
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "multicolumn",
+            "label": "Multi-column",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "show_nested",
+            "label": "Show nested menu items",
+            "default": false,
+            "info": "When enabled, first-level links become column titles with their child links displayed beneath.",
+            "visible_if": "{{ block.settings.multicolumn == true }}"
+        },
+        {
+            "type": "header",
+            "content": "Alignment",
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_desktop",
+            "label": "Desktop",
+            "default": "left"
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_mobile",
+            "label": "Mobile",
+            "default": "left"
+        },
+      ]
+    },
+    {
+      "type": "legalLinks",
+      "name": "Terms and policies",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Your [Store policies](https://shopify.com/admin/settings/legal/) will be used by default unless you select a specific menu below."
+        },
+        {
+          "type": "link_list",
+          "id": "legalMenu",
+          "label": "Menu",
+          "info": "Only top-level menu items are displayed."
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "multicolumn",
+            "label": "Multi-column menu",
+            "default": false,
+            "visible_if": "{{ block.settings.fullwidth == false }}"
+        },
+        {
+            "type": "header",
+            "content": "Alignment",
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_desktop",
+            "label": "Desktop",
+            "default": "left"
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_mobile",
+            "label": "Mobile",
+            "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "socials",
+      "name": "Social media",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Link your social media accounts in your [Theme settings > Social media](/editor?context=theme&category=social+media) to display them."
+        },
+        {
+          "type": "header",
+          "content": "Follow on Shop"
         },
         {
           "type": "checkbox",
           "id": "enable_follow_on_shop",
-          "default": false,
-          "label": "t:sections.footer.settings.enable_follow_on_shop.label"
+          "label": "Enable Follow on Shop",
+          "info": "Display follow button for your storefront on the Shop app. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop)",
+          "default": false
+        },
+        {
+            "type": "header",
+            "content": "Layout",
+        },
+        {
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "Alignment",
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_desktop",
+            "label": "Desktop",
+            "default": "left"
+        },
+        {
+            "type": "text_alignment",
+            "id": "alignment_mobile",
+            "label": "Mobile",
+            "default": "left"
         }
       ]
     },
     {
-      "type": "link_list",
-      "name": "t:sections.footer.blocks.link_list.name",
+      "type": "motto",
+      "name": "About your business",
+      "limit": 2,
       "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "t:sections.global.settings.heading.label",
-          "info": "t:sections.global.settings.optional.label",
-          "default": "Heading"
-        },
-        {
-          "type": "link_list",
-          "id": "menu",
-          "default": "footer",
-          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
-          "info": "t:sections.footer.blocks.link_list.settings.menu.info"
-        },
-        {
-          "type": "range",
-          "id": "container_width",
-          "label": "t:sections.footer.blocks.global.settings.container_width.label",
-          "default": 50,
-          "min": 15,
-          "max": 95,
-          "step": 1,
-          "unit": "%"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.global.settings.header__mobile.content"
-        },
-        {
-          "type": "checkbox",
-          "id": "opened",
-          "default": false,
-          "label": "t:sections.footer.blocks.global.settings.opened.label"
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "name": "t:sections.footer.blocks.text.name",
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "t:sections.global.settings.heading.label",
-          "info": "t:sections.global.settings.optional.label",
-          "default": "Heading"
-        },
         {
           "type": "richtext",
-          "id": "text",
-          "label": "t:sections.global.settings.text.label",
-          "default": "<p>Share contact information, store details, and brand content with your customers.</p>"
+          "id": "motto",
+          "label": "Description",
+          "default": "<p>Use this to add additional information about your business, e.g. address, opening hours etc.</p>"
         },
         {
-          "type": "range",
-          "id": "container_width",
-          "label": "t:sections.footer.blocks.global.settings.container_width.label",
-          "default": 50,
-          "min": 15,
-          "max": 95,
-          "step": 1,
-          "unit": "%"
+            "type": "header",
+            "content": "Layout",
         },
         {
-          "type": "header",
-          "content": "t:sections.global.settings.header__mobile.content"
-        },
-        {
-          "type": "checkbox",
-          "id": "opened",
-          "default": false,
-          "label": "t:sections.footer.blocks.global.settings.opened.label"
-        }
-      ]
-    },
-    {
-      "type": "brand_information",
-      "name": "t:sections.footer.blocks.brand_information.name",
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "t:sections.global.settings.heading.label",
-          "info": "t:sections.global.settings.optional.label",
-          "default": "Heading"
-        },
-        {
-          "type": "text",
-          "id": "button_label_1",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_label_1.label"
-        },
-        {
-          "type": "url",
-          "id": "button_link_1",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_link_1.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_2",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_label_2.label"
-        },
-        {
-          "type": "url",
-          "id": "button_link_2",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_link_2.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_3",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_label_3.label"
-        },
-        {
-          "type": "url",
-          "id": "button_link_3",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_link_3.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_4",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_label_4.label"
-        },
-        {
-          "type": "url",
-          "id": "button_link_4",
-          "label": "t:sections.footer.blocks.brand_information.settings.button_link_4.label"
-        },
-        {
-          "type": "range",
-          "id": "container_width",
-          "label": "t:sections.footer.blocks.global.settings.container_width.label",
-          "default": 50,
-          "min": 15,
-          "max": 95,
-          "step": 1,
-          "unit": "%"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.global.settings.header__mobile.content"
-        },
-        {
-          "type": "checkbox",
-          "id": "opened",
-          "default": false,
-          "label": "t:sections.footer.blocks.global.settings.opened.label"
+            "type": "checkbox",
+            "id": "fullwidth",
+            "label": "Full width row",
+            "default": false
         }
       ]
     }
   ],
   "default": {
     "blocks": [
-      {
-        "type": "logo_social"
-      },
-      {
-        "type": "link_list"
-      }
-    ]
-  },
-  "enabled_on": {
-    "groups": [
-      "footer"
+      { "type": "motto" },
+      { "type": "newsletter" },
+      { "type": "menu" },
+      { "type": "socials" },
+      { "type": "legalLinks" }
     ]
   }
 }

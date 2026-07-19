@@ -1,0 +1,90 @@
+{%- comment -%}
+Shopify manages this component and may update it separately from your theme. Shopify controls its structure, behavior, and appearance.
+This component may affect your site's performance because it loads additional files required for it to function.
+
+OpenThinking cannot guarantee that this Shopify-managed component will fully match your theme design or continue to work the same way after future Shopify updates. OpenThinking is not responsible for any styling, compatibility, or performance issues caused by this component.
+
+https://shopify.dev/docs/storefronts/themes/customer-engagement/account-component
+https://shopify.dev/docs/api/storefront-web-components/components/shopify-account
+{%- endcomment -%}
+
+<shopify-account menu="{{ account_component_menu }}" class="button is-blank text-normal">
+    <div slot="signed-out-avatar">
+        {%- # Desktop -%}
+        <span class="large-only">
+        {%- liquid
+            if section.settings.show_icons 
+                render 'global-icon' with 'user' 
+            else 
+                echo 'header.account' | t
+            endif 
+        -%}
+        </span>
+        {%- # Mobile -%}
+        <x-flex ai="center" class="small-only" style="gap:var(--space-2)">
+            <x-cell>{%- render 'global-icon' with 'user' -%}</x-cell>
+            <x-cell>{{ 'header.account' | t }}</x-cell>
+        </x-flex>
+    </div>
+</shopify-account>
+
+{%- stylesheet -%}
+shopify-account {
+    --shopify-account-color-accent: var(--buttonBgColor);
+    --shopify-account-color-accent-hover: var(--buttonBgHover);
+    --shopify-account-color-accent-text: var(--buttonColor);
+    --shopify-account-color-background: var(--bgColor);
+    --shopify-account-color-background-subdued: var(--boxBgColor);
+    --shopify-account-color-text: var(--color);
+    --shopify-account-color-text-subdued: var(--colorRGB);
+    --shopify-account-color-border: var(--globalBorderColor);
+    --shopify-account-color-card-background: var(--boxBgColor);
+    --shopify-account-color-card-text: var(--boxColor);
+    --shopify-account-color-control-background: var(--boxBgColor);
+    --shopify-account-color-control-text: var(--boxColor);
+    --shopify-account-color-shadow: var(--colorRGB);
+
+    --shopify-account-font-heading: var(--hFontFamily);
+    --shopify-account-font-heading-transform: var(--hTxTransform);
+    --shopify-account-font-heading-weight: var(--hWeight);
+    --shopify-account-font-body: var(--fontFamily);
+    --shopify-account-font-body-transform: none;
+    --shopify-account-font-body-weight: var(--fontWeight);
+
+    --shopify-account-radius-base: var(--radius);
+    --shopify-account-radius-button: var(--buttonRadius);
+    --shopify-account-radius-button-small: var(--buttonRadius);
+    --shopify-account-radius-dialog: var(--radius-2);
+    --shopify-account-radius-input: var(--boxRadius);
+
+    --shopify-account-dialog-position-top: calc(var(--headerHeight, 50px) + var(--space-1));
+
+    /* Signed in avatar */
+    --shopify-account-signed-in-avatar-color-background: var(--bgColor);
+    --shopify-account-signed-in-avatar-color-text: var(--color);
+    --shopify-account-signed-in-avatar-size: var(--buttonPadding);
+    --shopify-account-avatar-size: var(--buttonPadding);
+
+    line-height: 1;
+    vertical-align: middle;
+}
+
+shopify-account::part(signed-out-avatar) { opacity: 1 }
+
+shopify-account::part(signed-out-avatar):hover,
+shopify-account::part(signed-out-avatar):focus-visible {
+    color: var(--linkHover);
+    border-color: var(--globalBorderColor);
+}
+
+shopify-account [slot="signed-out-avatar"] { font-size: var(--fontSize); font-family: var(--fontFamily) }
+
+/* This is a bit brittle. 
+This only works because the internal <dialog> is exposed as part="dialog". 
+Without that part, we can’t reach the dialog or internal backdrop from outside the shadow DOM. 
+Shopify’s docs for <shopify-account> don't list `dialog` as a documented part.
+If Shopify changes that part name later, the selector will stop matching.
+*/
+shopify-account::part(dialog) { border: var(--globalBorder); box-shadow: none }
+shopify-account::part(dialog):open::backdrop { background: var(--overlayBg); backdrop-filter: var(--overlayBlur) }
+{%- endstylesheet -%}

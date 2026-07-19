@@ -1,0 +1,108 @@
+{%- comment -%}
+    Wine metafield display blocks for the product page (namespace `wine` +
+    per-critic `ratings.*`). Rendered from product-content.liquid.
+
+    Accepts:
+    - part: {String} 'ratings' | 'pairing' | 'serve'
+    - product: {Object}
+    - block: {Object} (for shopify_attributes + settings)
+
+    Every part renders nothing when its data is blank, so these blocks are
+    safe to keep in the template for non-wine products.
+{%- endcomment -%}
+
+{%- case part -%}
+{%- when 'ratings' -%}
+    {%- comment -%} A. Critic ratings — own typography only, no critic logos.
+        Blank values mean "no verified score": skip the critic entirely. {%- endcomment -%}
+    {%- assign critic_map = 'james_suckling|James Suckling,wine_advocate|Wine Advocate,wine_spectator|Wine Spectator,wine_enthusiast|Wine Enthusiast,decanter|Decanter,jeb_dunnuck|Jeb Dunnuck,vinous|Vinous,tastingbook|Tastingbook,cellartracker|CellarTracker' | split: ',' -%}
+    {%- capture rating_badges -%}
+        {%- for critic in critic_map -%}
+            {%- assign parts = critic | split: '|' -%}
+            {%- assign score = product.metafields.ratings[parts.first].value | strip -%}
+            {%- if score != blank -%}
+                <li class="wine-rating">
+                    <span class="wine-rating__score{% if score.size > 3 %} wine-rating__score--long{% endif %}">{{ score }}</span>
+                    <span class="wine-rating__critic">{{ parts.last }}</span>
+                </li>
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endcapture -%}
+    {%- if rating_badges != blank -%}
+        <section class="wine-ratings" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+                <h3 class="wine-block__heading">{{ block.settings.heading }}</h3>
+            {%- endif -%}
+            <ul class="wine-ratings__list" role="list">{{ rating_badges }}</ul>
+        </section>
+    {%- endif -%}
+
+{%- when 'pairing' -%}
+    {%- comment -%} B. "Perfect with" chips from wine.food_pairing (list). {%- endcomment -%}
+    {%- assign foods = product.metafields.wine.food_pairing.value -%}
+    {%- if foods.size > 0 -%}
+        <section class="wine-pairing" {{ block.shopify_attributes }}>
+            <h3 class="wine-block__heading">{{ block.settings.heading | default: 'Perfect with' }}</h3>
+            <ul class="wine-pairing__chips" role="list">
+                {%- for item in foods -%}
+                    {%- liquid
+                        assign f = item | downcase
+                        assign icon = '🍽️'
+                        if f contains 'steak' or f contains 'beef' or f contains 'ribeye' or f contains 'tagliata' or f contains 'wagyu'
+                            assign icon = '🥩'
+                        elsif f contains 'lamb'
+                            assign icon = '🍖'
+                        elsif f contains 'duck' or f contains 'chicken' or f contains 'poultry' or f contains 'coq'
+                            assign icon = '🍗'
+                        elsif f contains 'pasta' or f contains 'tagliatelle' or f contains 'ragu'
+                            assign icon = '🍝'
+                        elsif f contains 'pizza'
+                            assign icon = '🍕'
+                        elsif f contains 'cheese' or f contains 'comté' or f contains 'comte' or f contains 'brie' or f contains 'cheddar' or f contains 'parmesan' or f contains 'pecorino' or f contains 'gruyère' or f contains 'gruyere' or f contains 'manchego'
+                            assign icon = '🧀'
+                        elsif f contains 'mushroom' or f contains 'truffle'
+                            assign icon = '🍄'
+                        endif
+                    -%}
+                    <li class="wine-pairing__chip"><span class="emoji" aria-hidden="true">{{ icon }}</span>{{ item }}</li>
+                {%- endfor -%}
+            </ul>
+        </section>
+    {%- endif -%}
+
+{%- when 'serve' -%}
+    {%- comment -%} C. "Serve it right" — decanting + drinking window. {%- endcomment -%}
+    {%- liquid
+        assign decant = product.metafields.wine.decant_minutes.value
+        assign dfrom = product.metafields.wine.drink_from.value
+        assign dto = product.metafields.wine.drink_to.value
+        assign now_year = 'now' | date: '%Y' | plus: 0
+    -%}
+    {%- if decant != blank or dto != blank -%}
+        <section class="wine-serve" {{ block.shopify_attributes }}>
+            <h3 class="wine-block__heading">{{ block.settings.heading | default: 'Serve it right' }}</h3>
+            <div class="wine-serve__row">
+                {%- if decant != blank -%}
+                    <span class="wine-serve__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v4.5l3.2 5.1A6 6 0 0 1 12 21a6 6 0 0 1-5.2-8.4L10 7.5Z"/><path d="M8 15h8"/></svg>
+                        {%- if decant > 0 -%}
+                            <span>Decant {{ decant }} min</span>
+                        {%- else -%}
+                            <span>No decanting needed</span>
+                        {%- endif -%}
+                    </span>
+                {%- endif -%}
+                {%- if dto != blank -%}
+                    <span class="wine-serve__item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                        {%- if dfrom != blank and dfrom > now_year -%}
+                            <span>Best {{ dfrom }}&thinsp;&ndash;&thinsp;{{ dto }}</span>
+                        {%- else -%}
+                            <span>Drinking now &mdash; {{ dto }}</span>
+                        {%- endif -%}
+                    </span>
+                {%- endif -%}
+            </div>
+        </section>
+    {%- endif -%}
+{%- endcase -%}
