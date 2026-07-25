@@ -1,0 +1,36 @@
+{%- comment -%}
+    Shared color overrides for the full-width wine sections (Expert opinions +
+    Cuisine pairings), so both expose the SAME controls and behave identically.
+
+    Emits a `style` value (assign to a variable in the caller) built from four
+    optional section settings:
+      title_bg    → --wine-title-bg   (header .gs-title background)
+      title_color → --wine-title-color(header .gs-title text)
+      body_bg     → --wine-body-bg AND --bgColor (section body background; also
+                    the var the "Show more" fade + cards inherit)
+      body_color  → --wine-body-color AND --color (section body text; also the
+                    var cards/labels/scores inherit)
+    Unset settings emit nothing, so the theme color scheme shows through as before.
+
+    Targeting rules live once in assets/wine-product.css (.wine-experts /
+    .wine-cuisine), keyed off these vars — see "Per-section color overrides".
+
+    Usage:
+      {%- capture color_style -%}{%- render 'wine-section-colors', s: section.settings -%}{%- endcapture -%}
+      ...<section style="...other vars...{{ color_style }}">
+{%- endcomment -%}
+{%- liquid
+    assign s = s | default: section.settings
+    if s.title_bg != blank
+        echo '--wine-title-bg:' | append: s.title_bg | append: ';'
+    endif
+    if s.title_color != blank
+        echo '--wine-title-color:' | append: s.title_color | append: ';'
+    endif
+    if s.body_bg != blank
+        echo '--wine-body-bg:' | append: s.body_bg | append: '; --bgColor:' | append: s.body_bg | append: ';'
+    endif
+    if s.body_color != blank
+        echo '--wine-body-color:' | append: s.body_color | append: '; --color:' | append: s.body_color | append: ';'
+    endif
+-%}

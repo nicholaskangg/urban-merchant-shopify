@@ -242,7 +242,14 @@
 		endif
 	-%}
 	{%- if showPrice -%}
-		<section id="price-{{ section.id }}" {{ block.shopify_attributes }}>
+		{%- comment -%} Optional price color/size overrides (no-op unless enabled). {%- endcomment -%}
+		{%- capture price_style -%}
+			{%- if block.settings.custom_price_style -%}
+				{%- if block.settings.price_color != blank %}--price-color:{{ block.settings.price_color }};{% endif -%}
+				{%- if block.settings.price_size != blank %}--price-size:{{ block.settings.price_size }}rem;{% endif -%}
+			{%- endif -%}
+		{%- endcapture -%}
+		<section id="price-{{ section.id }}" class="{% if price_style != blank %}wine-price-custom{% endif %}" {% if price_style != blank %}style="{{ price_style | strip }}"{% endif %} {{ block.shopify_attributes }}>
             <x-flex direction="{{ block.settings.sale_badge_direction }}" style="column-gap:var(--space-2)">
                 <x-cell order="2">{%- render 'c-price', product: product, use_variant: true -%}</x-cell>
                 {% if block.settings.show_sale %}<x-cell order="{{ block.settings.sale_badge_order }}">
@@ -728,4 +735,13 @@
 
 {%- when 'wine_serve' -%}
     {%- render 'wine-blocks', part: 'serve', product: product, block: block -%}
+
+{%- when 'wine_details' -%}
+    {%- render 'wine-details', product: product, block: block -%}
+
+{%- when 'wine_provenance' -%}
+    {%- render 'wine-blocks', part: 'provenance', product: product, block: block -%}
+
+{%- when 'wine_badges' -%}
+    {%- render 'wine-blocks', part: 'badges', product: product, block: block -%}
 {%- endcase -%}

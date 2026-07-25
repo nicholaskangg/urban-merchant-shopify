@@ -1,0 +1,133 @@
+{%- comment -%}
+    Wine detail sections (block type `wine_details`), populated from the wine.*
+    metafields. Each of the six sections has its OWN display mode (like the
+    description block's "collapsible description" option):
+      Always visible (static) / Collapsible open / Collapsible closed / Hidden
+    — settings display_somm … display_brand, rendered via snippets/wine-acc.
+
+      1. Sommelier's Note   — wine.sommelier_note (quote) + optional
+                              "See what the experts say →" (#wine-experts anchor;
+                              :target CSS auto-expands the truncated reviews)
+      2. Tasting Notes      — vintage / classification / body / tannins / key_aromas
+      3. Blend & Terroir    — varietal / alcohol / ageing / terroir / viticulture
+      4. Serving & Care     — serving_temp / decanting_note (or decant_minutes) /
+                              drink window + storage_note / food_pairing list
+                              + "View food pairings →" (#wine-cuisine anchor)
+      5. Shipping & Packaging — block setting (store-wide copy, richtext)
+      6. About the Brand    — wine.about_brand (newlines → paragraphs)
+
+    Every section also hides when its data is blank, so non-wine products and
+    sparse wines render nothing. Only used on the wine template.
+
+    Accepts: product, block
+{%- endcomment -%}
+
+{%- liquid
+    assign w = product.metafields.wine
+    assign now_year = 'now' | date: '%Y' | plus: 0
+-%}
+
+{%- comment -%} 1 · Sommelier's Note {%- endcomment -%}
+{%- assign mode = block.settings.display_somm | default: 'open' -%}
+{%- if mode != 'hidden' and w.sommelier_note.value != blank -%}
+    {%- capture acc_content -%}
+        <p class="wine-somm">{{ w.sommelier_note.value }}</p>
+        {%- if block.settings.somm_experts_link -%}
+            <p class="wine-somm__experts"><a href="#wine-experts" class="wine-acc__link">{{ block.settings.somm_experts_label | default: 'See what the experts say' }} &rarr;</a></p>
+        {%- endif -%}
+    {%- endcapture -%}
+    {%- assign acc_heading = block.settings.heading_somm | default: "Sommelier's Note" -%}
+    {%- render 'wine-acc', heading: acc_heading, content: acc_content, mode: mode, block: block -%}
+{%- endif -%}
+
+{%- comment -%} 2 · Tasting Notes & Specs {%- endcomment -%}
+{%- assign mode = block.settings.display_tasting | default: 'open' -%}
+{%- if mode != 'hidden' -%}
+    {%- capture tasting_rows -%}
+        {%- if w.vintage.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Vintage</span><span>{{ w.vintage.value }}</span></div>{%- endif -%}
+        {%- if w.classification.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Classification</span><span>{{ w.classification.value }}</span></div>{%- endif -%}
+        {%- if w.body.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Body</span><span>{{ w.body.value }}</span></div>{%- endif -%}
+        {%- if w.tannins.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Tannins</span><span>{{ w.tannins.value }}</span></div>{%- endif -%}
+        {%- if w.key_aromas.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Key Aromas</span><span>{{ w.key_aromas.value }}</span></div>{%- endif -%}
+    {%- endcapture -%}
+    {%- if tasting_rows != blank -%}
+        {%- capture acc_content -%}
+            {%- if w.tasting_notes.value != blank -%}<p class="wine-acc__lead">{{ w.tasting_notes.value }}</p>{%- endif -%}
+            {{ tasting_rows }}
+        {%- endcapture -%}
+        {%- assign acc_heading = block.settings.heading_tasting | default: 'Tasting Notes & Specs' -%}
+        {%- render 'wine-acc', heading: acc_heading, content: acc_content, mode: mode, block: block -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} 3 · Blend & Terroir {%- endcomment -%}
+{%- assign mode = block.settings.display_blend | default: 'open' -%}
+{%- if mode != 'hidden' -%}
+    {%- capture acc_content -%}
+        {%- if w.varietal.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Varietal Blend</span><span>{{ w.varietal.value }}</span></div>{%- endif -%}
+        {%- if w.alcohol.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Alcohol</span><span>{{ w.alcohol.value }}</span></div>{%- endif -%}
+        {%- if w.ageing.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Oak Aging</span><span>{{ w.ageing.value }}</span></div>{%- endif -%}
+        {%- if w.terroir.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Terroir</span><span>{{ w.terroir.value }}</span></div>{%- endif -%}
+        {%- if w.viticulture.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Viticulture</span><span>{{ w.viticulture.value }}</span></div>{%- endif -%}
+    {%- endcapture -%}
+    {%- if acc_content != blank -%}
+        {%- assign acc_heading = block.settings.heading_blend | default: 'Blend & Terroir' -%}
+        {%- render 'wine-acc', heading: acc_heading, content: acc_content, mode: mode, block: block -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} 4 · Serving & Care {%- endcomment -%}
+{%- assign mode = block.settings.display_serving | default: 'open' -%}
+{%- if mode != 'hidden' -%}
+    {%- capture acc_content -%}
+        {%- if w.serving_temp.value != blank -%}<div class="wine-spec"><span class="wine-spec__label">Serving Temperature</span><span>{{ w.serving_temp.value }}</span></div>{%- endif -%}
+        {%- if w.decanting_note.value != blank -%}
+            <div class="wine-spec"><span class="wine-spec__label">Decanting</span><span>{{ w.decanting_note.value }}</span></div>
+        {%- elsif w.decant_minutes.value != blank -%}
+            <div class="wine-spec"><span class="wine-spec__label">Decanting</span><span>{% if w.decant_minutes.value > 0 %}Decant {{ w.decant_minutes.value }} min{% else %}No decanting needed{% endif %}</span></div>
+        {%- endif -%}
+        {%- if w.drink_to.value != blank -%}
+            <div class="wine-spec"><span class="wine-spec__label">Drinking Window</span><span>
+                {%- if w.drink_from.value != blank and w.drink_from.value > now_year -%}
+                    Best {{ w.drink_from.value }}&ndash;{{ w.drink_to.value }}.
+                {%- else -%}
+                    At peak maturity now through {{ w.drink_to.value }}.
+                {%- endif -%}
+                {%- if w.storage_note.value != blank %} {{ w.storage_note.value }}{% endif -%}
+            </span></div>
+        {%- elsif w.storage_note.value != blank -%}
+            <div class="wine-spec"><span class="wine-spec__label">Storage</span><span>{{ w.storage_note.value }}</span></div>
+        {%- endif -%}
+        {%- if w.food_pairing.value.size > 0 -%}
+            <div class="wine-spec"><span class="wine-spec__label">Ideal Pairings</span><span>
+                {{ w.food_pairing.value | join: ', ' }}.
+                <a href="#wine-cuisine" class="wine-acc__link">View food pairings &rarr;</a>
+            </span></div>
+        {%- endif -%}
+    {%- endcapture -%}
+    {%- if acc_content != blank -%}
+        {%- assign acc_heading = block.settings.heading_serving | default: 'Serving & Care' -%}
+        {%- render 'wine-acc', heading: acc_heading, content: acc_content, mode: mode, block: block -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} 5 · Shipping & Packaging — store-wide copy from block settings {%- endcomment -%}
+{%- assign mode = block.settings.display_shipping | default: 'open' -%}
+{%- if mode != 'hidden' and block.settings.shipping_content != blank -%}
+    {%- assign acc_heading = block.settings.heading_shipping | default: 'Shipping & Packaging' -%}
+    {%- render 'wine-acc', heading: acc_heading, content: block.settings.shipping_content, mode: mode, block: block -%}
+{%- endif -%}
+
+{%- comment -%} 6 · About the Brand — newlines become paragraphs {%- endcomment -%}
+{%- assign mode = block.settings.display_brand | default: 'open' -%}
+{%- if mode != 'hidden' and w.about_brand.value != blank -%}
+    {%- capture acc_content -%}
+        {%- assign brand_paras = w.about_brand.value | newline_to_br | split: '<br />' -%}
+        {%- for para in brand_paras -%}
+            {%- assign p = para | strip -%}
+            {%- if p != blank -%}<p>{{ p }}</p>{%- endif -%}
+        {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign acc_heading = block.settings.heading_brand | default: 'About the Brand' -%}
+    {%- render 'wine-acc', heading: acc_heading, content: acc_content, mode: mode, block: block -%}
+{%- endif -%}

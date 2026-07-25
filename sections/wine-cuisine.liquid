@@ -1,96 +1,207 @@
 {%- comment -%}
-    "Pairs with your table" — cuisine cross-sell for wine product pages.
-    Reads the SHOP-level JSON metafield pairing.cuisine_guide, shows every
-    cuisine category whose recommended_wines include the current product,
-    and cross-sells the category's OTHER recommended wines.
-    Renders nothing on non-wine products or when the product appears in no
-    category, so it's safe to keep in the product template permanently.
+    "Pairs with your table" — dish strip for wine product pages.
+    ONE horizontal strip: cuisines as labelled groups side by side (cuisine
+    label + circular dish thumbnails), auto-scrolling via Bullet's
+    <bullet-marquee> (or static). No strategy text / wine cross-sell / occasion
+    block — just the dishes.
+
+    Reads the `cuisine_pairing` metaobjects (shop.metaobjects.cuisine_pairing).
+    DISH SELECTION (primary): product metafield `wine.dish_pairings` (list of
+    `dish` metaobjects) — a dish is grouped under a cuisine iff it appears in
+    that cuisine's `dish_refs`. Titles = cuisine_name; the dish's own
+    `cuisine_tag` field is NOT used anywhere.
+    FALLBACK (no dish_pairings set): food cuisines whose recommended_wines
+    include this wine, showing ALL their dish_refs.
+
+    Requires cuisine_pairing + dish metaobjects to have Storefront access =
+    PUBLIC_READ, else shop.metaobjects is empty and this renders nothing.
 {%- endcomment -%}
 
 {%- liquid
-    assign guide = shop.metafields.pairing.cuisine_guide.value
+    assign cuisines = shop.metaobjects.cuisine_pairing.values
     assign is_wine = false
     if product.metafields.wine.producer.value != blank or product.metafields.wine.vintage.value != blank or product.metafields.wine.varietal.value != blank
         assign is_wine = true
     endif
+    assign picked = product.metafields.wine.dish_pairings.value
+    assign use_dishes = false
+    if picked.size > 0
+        assign use_dishes = true
+    endif
 -%}
 
-{%- if guide and is_wine -%}
-{%- capture cuisine_html -%}
-    {%- for cat in guide -%}
-        {%- liquid
-            assign data = cat[1]
-            assign in_cat = false
-            for rw in data.recommended_wines
-                if rw.product_handle == product.handle
-                    assign in_cat = true
-                endif
-            endfor
-        -%}
-        {%- if in_cat -%}
-            {%- capture cat_title -%}
-                {%- assign words = cat[0] | split: '_' -%}
-                {%- for w in words %}{{ w | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor -%}
-            {%- endcapture -%}
-            <article class="wine-cuisine__cat">
-                <header>
-                    <h3>{{ cat_title }}</h3>
-                    {%- if data.dish.size > 0 -%}
-                        <ul class="wine-cuisine__dishes" role="list">
-                            {%- for d in data.dish -%}<li>{{ d }}</li>{%- endfor -%}
-                        </ul>
-                    {%- endif -%}
-                </header>
-                {%- if data.pairing_strategy != blank -%}
-                    <p class="wine-cuisine__strategy">{{ data.pairing_strategy }}</p>
-                {%- endif -%}
-                {%- if data.honest_note != blank -%}
-                    <p class="wine-cuisine__note">{{ data.honest_note }}</p>
-                {%- endif -%}
-
-                {%- capture other_wines -%}
-                    {%- for rw in data.recommended_wines -%}
-                        {%- unless rw.product_handle == product.handle -%}
-                            {%- assign p = all_products[rw.product_handle] -%}
-                            {%- if p != empty -%}
-                                <li class="wine-cuisine__card">
-                                    <a href="{{ p.url }}" class="no-style">
-                                        {%- if p.featured_image -%}
-                                            <img
-                                                src="{{ p.featured_image | image_url: width: 300 }}"
-                                                srcset="{{ p.featured_image | image_url: width: 300 }} 1x, {{ p.featured_image | image_url: width: 600 }} 2x"
-                                                alt="{{ p.featured_image.alt | default: p.title | escape }}"
-                                                width="150" height="{{ 150 | divided_by: p.featured_image.aspect_ratio | round }}"
-                                                loading="lazy">
-                                        {%- endif -%}
-                                        <span>
-                                            <span class="wine-cuisine__cardtitle">{{ p.title }}</span>
-                                            {%- if rw.style != blank -%}<span class="wine-cuisine__style">{{ rw.style }}</span>{%- endif -%}
-                                            <span class="wine-cuisine__price">{{ p.price | money }}</span>
-                                        </span>
-                                    </a>
-                                    {%- if rw.rationale != blank -%}<p class="wine-cuisine__rationale">{{ rw.rationale }}</p>{%- endif -%}
-                                </li>
-                            {%- endif -%}
-                        {%- endunless -%}
+{%- if is_wine and cuisines.size > 0 -%}
+{%- assign groups_html = '' -%}
+{%- assign group_count = 0 -%}
+{%- comment -%} "Card layout" = grid or swipe (both show the rationale note);
+    only the auto-scroll marquee omits it. {%- endcomment -%}
+{%- assign is_static = false -%}
+{%- if section.settings.dish_motion != 'scroll' -%}{%- assign is_static = true -%}{%- endif -%}
+{%- comment -%} Always iterate the CUISINE metaobjects, so every group's title
+    comes from `cuisine_name` and its paragraph from that cuisine's
+    `wine_rationale[product.handle]`. A dish belongs to a cuisine only via the
+    cuisine's `dish_refs` (NOT the dish's `cuisine_tag`, which is ignored).
+      - dish mode: show the picked dishes that are in this cuisine's dish_refs
+      - fallback : the wine is a recommended_wine → show ALL the cuisine's dish_refs {%- endcomment -%}
+{%- for cuisine in cuisines -%}
+    {%- liquid
+        assign is_occasion = false
+        assign cname = cuisine.cuisine_name.value
+        assign cname_norm = cname | downcase | strip
+        if cname_norm contains 'celebration' or cname_norm contains 'gifting' or cname_norm contains 'occasion' or cuisine.profile.value contains 'Occasion-led'
+            assign is_occasion = true
+        endif
+    -%}
+    {%- unless is_occasion -%}
+        {%- capture dish_cards -%}
+            {%- if use_dishes -%}
+                {%- for pd in picked -%}
+                    {%- assign in_ref = false -%}
+                    {%- for cd in cuisine.dish_refs.value -%}
+                        {%- if cd.system.handle == pd.system.handle -%}{%- assign in_ref = true -%}{%- endif -%}
                     {%- endfor -%}
-                {%- endcapture -%}
-                {%- if other_wines != blank -%}
-                    <ul class="wine-cuisine__cards" role="list">{{ other_wines }}</ul>
-                {%- endif -%}
-            </article>
-        {%- endif -%}
-    {%- endfor -%}
-{%- endcapture -%}
-
-{%- if cuisine_html != blank -%}
-    {%- render 'inc-stylesheet', src: 'wine-product.css', loading: 'defer' -%}
-    <section class="wine-cuisine">
-        <div class="wine-cuisine__inner">
-            {%- if section.settings.heading != blank -%}
-                <h2>{{ section.settings.heading }}</h2>
+                    {%- if in_ref -%}{%- render 'wine-dish-card', dish: pd -%}{%- endif -%}
+                {%- endfor -%}
+            {%- else -%}
+                {%- for dish in cuisine.dish_refs.value -%}{%- render 'wine-dish-card', dish: dish -%}{%- endfor -%}
             {%- endif -%}
-            {{ cuisine_html }}
+        {%- endcapture -%}
+
+        {%- assign include = false -%}
+        {%- if use_dishes -%}
+            {%- if dish_cards != blank -%}{%- assign include = true -%}{%- endif -%}
+        {%- else -%}
+            {%- for w in cuisine.recommended_wines.value -%}
+                {%- if w.handle == product.handle -%}{%- assign include = true -%}{%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+
+        {%- if include and dish_cards != blank -%}
+            {%- comment -%} Rationale: straight from this cuisine's wine_rationale,
+                keyed by product handle — independent of the dish count. {%- endcomment -%}
+            {%- assign note = '' -%}
+            {%- if is_static and cuisine.wine_rationale.value -%}
+                {%- assign note = cuisine.wine_rationale.value[product.handle] -%}
+            {%- endif -%}
+            {%- capture group -%}
+                {%- comment -%} hscroll-slide: consumed by <hscroll-slider> in the swipe
+                    layout (drag + arrow nav). Inert in the scroll/grid layouts. {%- endcomment -%}
+                <div class="wine-dishgroup" hscroll-slide>
+                    <span class="wine-dishgroup__label">{{ cname }}</span>
+                    <ul class="wine-dishgroup__items" role="list">{{ dish_cards }}</ul>
+                    {%- if note != blank -%}
+                        {%- comment -%} Only truncate when the note overflows the collapsed
+                            height (fold_height, in rem). ~1.4rem/line × ~40 chars/line ≈ 29
+                            chars per rem for these narrower cuisine boxes; below that it
+                            fits and renders plain. {%- endcomment -%}
+                        {%- assign fold_threshold = section.settings.fold_height | times: 29 -%}
+                        {%- if note.size > fold_threshold -%}
+                            {%- comment -%} Same folder/fade/expand pattern as the theme's
+                                "Truncate description" (t-product.css .folder). {%- endcomment -%}
+                            {%- assign note_id = 'wineNote-' | append: section.id | append: '-' | append: cuisine.system.handle -%}
+                            <div class="wine-note">
+                                <p class="wine-dishgroup__note folder">{{ note }}</p>
+                                <label for="{{ note_id }}">
+                                    <input id="{{ note_id }}" type="checkbox" name="folder" class="visually-hidden">
+                                    <span class="button is-blank text-normal expandButton">{{ 'general.show_more' | t | default: 'Show more' }}</span>
+                                </label>
+                            </div>
+                        {%- else -%}
+                            <p class="wine-dishgroup__note">{{ note }}</p>
+                        {%- endif -%}
+                    {%- endif -%}
+                </div>
+            {%- endcapture -%}
+            {%- assign groups_html = groups_html | append: group -%}
+            {%- assign group_count = group_count | plus: 1 -%}
+        {%- endif -%}
+    {%- endunless -%}
+{%- endfor -%}
+
+{%- if groups_html != blank -%}
+    {%- render 'inc-stylesheet', src: 'wine-product.css', loading: 'defer' -%}
+    {%- capture cuisine_style -%}--dish-size: {{ section.settings.dish_size }}rem; --dish-gap: {{ section.settings.dish_gap }}rem; --fold-height: {{ section.settings.fold_height }}rem;{% if section.settings.group_width > 0 %} --group-w: {{ section.settings.group_width }}rem;{% endif %}{%- endcapture -%}
+    {%- assign is_swipe = false -%}
+    {%- if section.settings.dish_motion == 'swipe' -%}{%- assign is_swipe = true -%}{%- endif -%}
+    {%- comment -%} Optional header/body color overrides (shared snippet → same
+        controls as Expert opinions). Setting body bg/text also remaps --bgColor
+        /--color so the note-fade gradient, dish boxes and labels all follow. {%- endcomment -%}
+    {%- capture color_style -%}{%- render 'wine-section-colors', s: section.settings -%}{%- endcapture -%}
+    <section class="wine-cuisine{% if is_swipe %} wine-cuisine--swipe{% endif %}" id="wine-cuisine" {% unless section.settings.global_color_scheme %}color-scheme="{{ section.settings.color_scheme }}"{% endunless %} style="{{ cuisine_style }} {{ color_style }}">
+        <div class="wine-cuisine__inner">
+            {%- comment -%} Swipe renders its own header (with arrows) inside the
+                hscroll-slider below; scroll/grid use this shared one. {%- endcomment -%}
+            {%- if section.settings.heading != blank and is_swipe == false -%}
+                {%- comment -%} Same header anatomy as product-recommendations. {%- endcomment -%}
+                <div class="gs-title" x-flex ai="center" jc="between">
+                    <x-cell><h2>{{ section.settings.heading }}</h2></x-cell>
+                </div>
+            {%- endif -%}
+
+            {%- if section.settings.dish_motion == 'scroll' -%}
+                {%- comment -%} Auto-scroll marquee, single row. {%- endcomment -%}
+                <bullet-marquee class="wine-dishscroll" go
+                    bullet-speed="{{ section.settings.dish_speed }}"
+                    bullet-pause="{{ section.settings.dish_pause }}"
+                    bullet-reverse="{{ section.settings.dish_reverse }}">
+                    {%- for i in (1..8) -%}
+                        <span class="projectile"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                            <div class="wine-dishgroups">{{ groups_html }}</div>
+                        </span>
+                    {%- endfor -%}
+                </bullet-marquee>
+            {%- elsif is_swipe -%}
+                {%- comment -%} Native theme scroller (m-hscroll.js): drag-to-scroll on
+                    desktop + prev/next arrows + snap, width-contained. Same component as
+                    Expert opinions and product-recommendations. Card width adapts to the
+                    pairing count: 1 → full, 2 → halves, 3 → thirds, 4+ → slightly-narrow
+                    thirds so the next card peeks. {%- endcomment -%}
+                {%- liquid
+                    case group_count
+                        when 1
+                            assign sb = '100%'
+                            assign sbt = '100%'
+                            assign sbm = '100%'
+                        when 2
+                            assign sb = 'calc((100% - var(--globalBorderWidth)) / 2)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2)'
+                            assign sbm = '85%'
+                        when 3
+                            assign sb = 'calc((100% - 2 * var(--globalBorderWidth)) / 3)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2.35)'
+                            assign sbm = '85%'
+                        else
+                            assign sb = 'calc((100% - 2 * var(--globalBorderWidth)) / 3.4)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2.35)'
+                            assign sbm = '85%'
+                    endcase
+                -%}
+                <component-loader>
+                <hscroll-slider style="--swipe-basis: {{ sb }}; --swipe-basis-t: {{ sbt }}; --swipe-basis-m: {{ sbm }}">
+                    {%- comment -%} Header carries the arrows; rendered even with no heading
+                        so the buttons have a home. They hide themselves when not scrollable. {%- endcomment -%}
+                    <div class="gs-title" x-flex ai="center" jc="between">
+                        <x-cell>{%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}</x-cell>
+                        <x-flex ai="center" jc="between" style="gap:var(--margin)">
+                            <button class="is-blank" style="padding:0" hscroll-button-prev aria-label="{{ 'pagination.previous' | t }}">
+                                {%- render 'global-icon' with 'arrow-left' -%}
+                            </button>
+                            <button class="is-blank" style="padding:0" hscroll-button-next aria-label="{{ 'pagination.next' | t }}">
+                                {%- render 'global-icon' with 'arrow-right' -%}
+                            </button>
+                        </x-flex>
+                    </div>
+                    <div class="wine-dishscroll wine-dishscroll--swipe" hscroll-area>
+                        <div class="wine-dishgroups">{{ groups_html }}</div>
+                    </div>
+                </hscroll-slider>
+                </component-loader>
+            {%- else -%}
+                {%- comment -%} Grid, wraps to multiple rows. {%- endcomment -%}
+                <div class="wine-dishscroll wine-dishscroll--static" style="--cols: {{ group_count | at_most: 3 }}; --cols-t: {{ group_count | at_most: 2 }}">
+                    <div class="wine-dishgroups">{{ groups_html }}</div>
+                </div>
+            {%- endif -%}
         </div>
     </section>
 {%- endif -%}
@@ -99,7 +210,6 @@
 {% schema %}
 {
   "name": "Wine cuisine pairings",
-  "disabled_on": { "groups": ["header", "footer", "aside"] },
   "enabled_on": { "templates": ["product"] },
   "settings": [
     {
@@ -110,7 +220,135 @@
     },
     {
       "type": "paragraph",
-      "content": "Reads the shop metafield pairing.cuisine_guide (JSON) and shows the cuisine categories that recommend this wine, plus the other wines from those categories."
+      "content": "Shows the dishes chosen in the product's 'Dish pairings' field as one grouped, scrolling strip. If none are set, falls back to whole cuisines whose recommended_wines include this wine. Requires the cuisine_pairing + dish metaobjects to have Storefront access enabled."
+    },
+    {
+      "type": "range",
+      "id": "fold_height",
+      "label": "Rationale truncated height",
+      "info": "Collapsed height of the pairing rationale before \"Show more\" (Swipe / Grid layouts) — taller means fewer words hidden. Longer notes get the toggle; shorter ones show in full.",
+      "min": 3,
+      "max": 24,
+      "step": 0.5,
+      "unit": "rem",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Dish strip"
+    },
+    {
+      "type": "select",
+      "id": "dish_motion",
+      "label": "Layout",
+      "default": "static",
+      "options": [
+        { "value": "scroll", "label": "Auto-scroll (1 row)" },
+        { "value": "swipe", "label": "Swipe (1 row)" },
+        { "value": "static", "label": "Grid (multiple rows)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "dish_speed",
+      "label": "Scroll speed",
+      "info": "Auto-scroll only. Lower = faster.",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "dish_pause",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "dish_reverse",
+      "label": "Reverse direction",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "dish_gap",
+      "label": "Spacing between dishes",
+      "min": 0.5,
+      "max": 12,
+      "step": 0.5,
+      "unit": "rem",
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "dish_size",
+      "label": "Dish thumbnail size",
+      "min": 4,
+      "max": 10,
+      "step": 0.5,
+      "unit": "rem",
+      "default": 6.5
+    },
+    {
+      "type": "range",
+      "id": "group_width",
+      "label": "Cuisine box width",
+      "info": "Minimum width of each cuisine box. 0 = fit the dishes.",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "rem",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Header colors (title bar)"
+    },
+    {
+      "type": "color",
+      "id": "title_bg",
+      "label": "Header background",
+      "info": "Optional. Background of the title bar. Empty = matches the section background."
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Header text color",
+      "info": "Optional. Empty = the color scheme's text color."
+    },
+    {
+      "type": "header",
+      "content": "Section colors (body)"
+    },
+    {
+      "type": "color",
+      "id": "body_bg",
+      "label": "Background color",
+      "info": "Optional. Overrides the color scheme's background for the section body. Empty = use the scheme."
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Text color",
+      "info": "Optional. Overrides the cuisine labels and rationale text color. Empty = use the scheme."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "global_color_scheme",
+      "label": "Use global color scheme",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "coretex-1",
+      "visible_if": "{{ section.settings.global_color_scheme == false }}"
     }
   ],
   "presets": [

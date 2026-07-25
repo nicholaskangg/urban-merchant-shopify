@@ -416,6 +416,249 @@
       ]
     },
     {
+      "type": "wine_badges",
+      "name": "Wine: score badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Critic medallion images from Files, matched by name: <critic>-<score>.png (e.g. decanter-94.png, wine-enthusiast-95.png, james-suckling-94.png). Only critics whose current score has a matching file are shown."
+        },
+        {
+          "type": "range",
+          "id": "badge_size",
+          "label": "Badge size",
+          "min": 3,
+          "max": 10,
+          "step": 0.5,
+          "unit": "rem",
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "badge_overlap",
+          "label": "Badge overlap",
+          "info": "How much each medallion overlaps the previous one. 0 = no overlap.",
+          "min": 0,
+          "max": 6,
+          "step": 0.2,
+          "unit": "rem",
+          "default": 1.2
+        }
+      ]
+    },
+    {
+      "type": "wine_provenance",
+      "name": "Wine: provenance",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Subtle grey lines from the wine.* metafields: producer, region + country, classification. Hides on non-wine products."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_producer",
+          "label": "Producer",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_origin",
+          "label": "Region & country",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_classification",
+          "label": "Classification",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "wine_details",
+      "name": "Wine: detail accordions",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Collapsible wine sections from the wine.* metafields: Sommelier's Note, Tasting Notes & Specs, Blend & Terroir, Serving & Care, Shipping & Packaging, About the Brand. Empty fields hide their rows/accordions."
+        },
+        {
+          "type": "header",
+          "content": "Section display",
+          "info": "Per section: always visible, collapsible (like the description's collapsible option), or hidden."
+        },
+        {
+          "type": "select",
+          "id": "display_somm",
+          "label": "Sommelier's Note",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "display_tasting",
+          "label": "Tasting Notes & Specs",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "display_blend",
+          "label": "Blend & Terroir",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "display_serving",
+          "label": "Serving & Care",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "display_shipping",
+          "label": "Shipping & Packaging",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "display_brand",
+          "label": "About the Brand",
+          "default": "open",
+          "options": [
+            { "value": "static", "label": "Always visible" },
+            { "value": "open", "label": "Collapsible — open" },
+            { "value": "closed", "label": "Collapsible — closed" },
+            { "value": "hidden", "label": "Hidden" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Padding"
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_padding",
+          "label": "Custom padding",
+          "info": "Off = the theme's default section padding.",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "acc_padding_y",
+          "label": "Vertical padding",
+          "min": 0,
+          "max": 4,
+          "step": 0.1,
+          "unit": "rem",
+          "default": 0.5,
+          "visible_if": "{{ block.settings.custom_padding }}"
+        },
+        {
+          "type": "range",
+          "id": "acc_padding_x",
+          "label": "Horizontal padding",
+          "min": 0,
+          "max": 4,
+          "step": 0.1,
+          "unit": "rem",
+          "default": 1,
+          "visible_if": "{{ block.settings.custom_padding }}"
+        },
+        {
+          "type": "header",
+          "content": "Headings & content"
+        },
+        {
+          "type": "text",
+          "id": "heading_somm",
+          "label": "Sommelier's Note heading",
+          "default": "Sommelier's Note"
+        },
+        {
+          "type": "checkbox",
+          "id": "somm_experts_link",
+          "label": "Link to expert opinions from Sommelier's Note",
+          "info": "Scrolls to the Expert opinions section and expands the truncated reviews.",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "somm_experts_label",
+          "label": "Expert link label",
+          "default": "See what the experts say",
+          "visible_if": "{{ block.settings.somm_experts_link }}"
+        },
+        {
+          "type": "text",
+          "id": "heading_tasting",
+          "label": "Tasting notes heading",
+          "default": "Tasting Notes & Specs"
+        },
+        {
+          "type": "text",
+          "id": "heading_blend",
+          "label": "Blend & terroir heading",
+          "default": "Blend & Terroir"
+        },
+        {
+          "type": "text",
+          "id": "heading_serving",
+          "label": "Serving & care heading",
+          "default": "Serving & Care"
+        },
+        {
+          "type": "text",
+          "id": "heading_shipping",
+          "label": "Shipping heading",
+          "default": "Shipping & Packaging"
+        },
+        {
+          "type": "richtext",
+          "id": "shipping_content",
+          "label": "Shipping & packaging content",
+          "info": "Store-wide copy shown on every wine.",
+          "default": "<p><strong>Storage &amp; Delivery:</strong> Shipped strictly via temperature-controlled logistics (15°C) to protect wine integrity.</p><p><strong>Provenance Guarantee:</strong> Sourced directly from professional bonded cellars with verified storage history.</p><p><strong>Returns &amp; Corkage:</strong> Full replacement guarantee in the rare instance of cork defect or transit damage.</p>"
+        },
+        {
+          "type": "text",
+          "id": "heading_brand",
+          "label": "About the brand heading",
+          "default": "About the Brand"
+        }
+      ]
+    },
+    {
       "type": "vendor",
       "name": "Vendor",
       "limit": 1
@@ -473,8 +716,32 @@
           "default": false
         },
         {
+          "type": "checkbox",
+          "id": "custom_price_style",
+          "label": "Custom price color & size",
+          "info": "Override the theme defaults for this block only.",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "price_color",
+          "label": "Price color",
+          "visible_if": "{{ block.settings.custom_price_style }}"
+        },
+        {
+          "type": "range",
+          "id": "price_size",
+          "label": "Price size",
+          "min": 0.8,
+          "max": 4,
+          "step": 0.1,
+          "unit": "rem",
+          "default": 1.4,
+          "visible_if": "{{ block.settings.custom_price_style }}"
+        },
+        {
             "type": "header",
-            "content": "Sale badge",
+            "content": "Sale badge"
         },
         {
           "type": "checkbox",

@@ -1,0 +1,323 @@
+{%- comment -%}
+    "Expert opinions" — full-width critic review cards for wine product pages.
+    The compact rating summary in the product info column (wine-blocks.liquid,
+    part 'ratings') links down to this section's #wine-experts anchor.
+
+    Data: one JSON object per critic in the ratings.* metafields —
+      average source:  {"average": true,  "rating": 93, "number_of_reviews": 63, "summary": "…"}
+      single critic:   {"average": false, "average_rating": 93, "summary": "…"}
+    The score is read from rating OR average_rating (whichever is present);
+    legacy plain-text scores still render as minimal cards. Averages are
+    labelled "Average · N reviews". Renders nothing when no critic has a value
+    (the legacy wine.ratings aggregate alone isn't an expert list).
+
+    Critic logos are licensed assets and are NOT imitated. If you own the rights
+    and upload a file named critic-<critic-handle>.png/.jpg/.webp (e.g.
+    "Wine Spectator" → critic-wine-spectator.png) in Admin → Content → Files,
+    it shows in the card corner; otherwise the critic name renders as text only.
+{%- endcomment -%}
+
+{%- liquid
+    assign is_wine = false
+    if product.metafields.wine.producer.value != blank or product.metafields.wine.vintage.value != blank or product.metafields.wine.varietal.value != blank
+        assign is_wine = true
+    endif
+    assign critic_map = 'james_suckling|James Suckling,wine_advocate|Wine Advocate,wine_spectator|Wine Spectator,wine_enthusiast|Wine Enthusiast,decanter|Decanter,jeb_dunnuck|Jeb Dunnuck,vinous|Vinous,tastingbook|Tastingbook,cellartracker|Cellar Tracker,wine_searcher|Wine Searcher' | split: ','
+-%}
+
+{%- if is_wine -%}
+{%- assign card_count = 0 -%}
+{%- capture expert_cards -%}
+    {%- for critic in critic_map -%}
+        {%- assign parts = critic | split: '|' -%}
+        {%- liquid
+            # Static dot access per critic — dynamic bracket access
+            # (metafields.ratings[key].value) returns an untyped drop whose JSON
+            # properties (r.rating etc.) resolve to nil. Do NOT "simplify" this
+            # back into a dynamic lookup.
+            assign r = blank
+            case parts.first
+                when 'james_suckling'
+                    assign r = product.metafields.ratings.james_suckling.value
+                when 'wine_advocate'
+                    assign r = product.metafields.ratings.wine_advocate.value
+                when 'wine_spectator'
+                    assign r = product.metafields.ratings.wine_spectator.value
+                when 'wine_enthusiast'
+                    assign r = product.metafields.ratings.wine_enthusiast.value
+                when 'decanter'
+                    assign r = product.metafields.ratings.decanter.value
+                when 'jeb_dunnuck'
+                    assign r = product.metafields.ratings.jeb_dunnuck.value
+                when 'vinous'
+                    assign r = product.metafields.ratings.vinous.value
+                when 'tastingbook'
+                    assign r = product.metafields.ratings.tastingbook.value
+                when 'cellartracker'
+                    assign r = product.metafields.ratings.cellartracker.value
+                when 'wine_searcher'
+                    assign r = product.metafields.ratings.wine_searcher.value
+            endcase
+        -%}
+        {%- if r -%}
+            {%- liquid
+                assign score = r.rating | default: r.average_rating
+                if score == blank and r.summary == blank
+                    # Legacy plain-text value ("98", "94-96") — the whole value
+                    # is the score. The size guard stops an unexpected object
+                    # dump from ever being treated as a score.
+                    assign r_str = r | append: ''
+                    if r_str.size < 12
+                        assign score = r_str
+                    endif
+                endif
+
+                assign critic_handle = parts.last | handleize
+                assign logo = blank
+                assign logo_name = 'critic-' | append: critic_handle | append: '.png'
+                if images[logo_name].src
+                    assign logo = images[logo_name]
+                else
+                    assign logo_name = 'critic-' | append: critic_handle | append: '.jpg'
+                    if images[logo_name].src
+                        assign logo = images[logo_name]
+                    else
+                        assign logo_name = 'critic-' | append: critic_handle | append: '.webp'
+                        if images[logo_name].src
+                            assign logo = images[logo_name]
+                        endif
+                    endif
+                endif
+            -%}
+            {%- if score != blank or r.summary != blank -%}
+                {%- assign card_count = card_count | plus: 1 -%}
+                {%- comment -%} hscroll-slide: consumed by <hscroll-slider> in the swipe
+                    layout (drag + arrow nav). Inert in the grid layout. {%- endcomment -%}
+                <article class="wine-expert" hscroll-slide>
+                    <header class="wine-expert__head">
+                        {%- if score != blank -%}
+                            <span class="wine-expert__score">{{ score }}&nbsp;/&nbsp;100</span>
+                        {%- endif -%}
+                        <span class="wine-expert__who">
+                            <span class="wine-expert__name">{{ parts.last }}</span>
+                            {%- if r.average -%}
+                                <span class="wine-expert__avg">Average{% if r.number_of_reviews %} &middot; {{ r.number_of_reviews }} reviews{% endif %}</span>
+                            {%- endif -%}
+                        </span>
+                        {%- if logo != blank -%}
+                            <img class="wine-expert__logo" src="{{ logo | image_url: width: 220 }}" alt="{{ parts.last | escape }}" width="110" height="{{ 110 | divided_by: logo.aspect_ratio | round }}" loading="lazy">
+                        {%- endif -%}
+                    </header>
+                    {%- if r.summary != blank -%}
+                        {%- comment -%} Only truncate when the text overflows the collapsed
+                            height (fold_height, in rem). ~1.4rem per line × ~60 chars/line
+                            ≈ 43 chars per rem for these cards; below that it fits and
+                            renders plain (no dangling "Show more"). {%- endcomment -%}
+                        {%- assign fold_threshold = section.settings.fold_height | times: 43 -%}
+                        {%- if r.summary.size > fold_threshold -%}
+                            {%- comment -%} Same folder/fade/expand pattern as the theme's
+                                "Truncate description" (see wine-note in wine-product.css). {%- endcomment -%}
+                            {%- assign expert_note_id = 'expertNote-' | append: section.id | append: '-' | append: parts.first -%}
+                            <div class="wine-note">
+                                <p class="wine-expert__text folder{% if section.settings.summary_style == 'italic' %} wine-expert__text--italic{% endif %}">{{ r.summary }}</p>
+                                <label for="{{ expert_note_id }}">
+                                    <input id="{{ expert_note_id }}" type="checkbox" name="folder" class="visually-hidden">
+                                    <span class="button is-blank text-normal expandButton">{{ 'general.show_more' | t | default: 'Show more' }}</span>
+                                </label>
+                            </div>
+                        {%- else -%}
+                            <p class="wine-expert__text{% if section.settings.summary_style == 'italic' %} wine-expert__text--italic{% endif %}">{{ r.summary }}</p>
+                        {%- endif -%}
+                    {%- endif -%}
+                </article>
+            {%- endif -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- if expert_cards != blank -%}
+    {%- render 'inc-stylesheet', src: 'wine-product.css', loading: 'defer' -%}
+    {%- assign is_swipe = false -%}
+    {%- if section.settings.layout == 'swipe' -%}{%- assign is_swipe = true -%}{%- endif -%}
+    {%- comment -%} Optional header/body color overrides (shared snippet → same
+        controls as Cuisine pairings). Setting body bg/text also remaps --bgColor
+        /--color so the note-fade gradient, cards, scores and labels all follow. {%- endcomment -%}
+    {%- capture color_style -%}{%- render 'wine-section-colors', s: section.settings -%}{%- endcapture -%}
+    <section class="wine-experts{% if is_swipe %} wine-experts--swipe{% endif %}" id="wine-experts" {% unless section.settings.global_color_scheme %}color-scheme="{{ section.settings.color_scheme }}"{% endunless %} style="--logo-w: {{ section.settings.logo_size }}rem; --fold-height: {{ section.settings.fold_height }}rem; {{ color_style }}">
+        <div class="wine-experts__inner">
+            {%- if is_swipe -%}
+                {%- comment -%} Native theme scroller (assets/m-hscroll.js): drag-to-scroll
+                    on desktop + prev/next arrows + snap, width-contained so it never
+                    widens the page. Arrows auto-hide when everything fits and dim at the
+                    ends (app.css: hscroll-slider[scrollable]…). Card width adapts to the
+                    review count: 1 → full, 2 → halves, 3 → thirds, 4+ → slightly-narrow
+                    thirds so the next card peeks. {%- endcomment -%}
+                {%- liquid
+                    case card_count
+                        when 1
+                            assign sb = '100%'
+                            assign sbt = '100%'
+                            assign sbm = '100%'
+                        when 2
+                            assign sb = 'calc((100% - var(--globalBorderWidth)) / 2)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2)'
+                            assign sbm = '85%'
+                        when 3
+                            assign sb = 'calc((100% - 2 * var(--globalBorderWidth)) / 3)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2.35)'
+                            assign sbm = '85%'
+                        else
+                            assign sb = 'calc((100% - 2 * var(--globalBorderWidth)) / 3.4)'
+                            assign sbt = 'calc((100% - var(--globalBorderWidth)) / 2.35)'
+                            assign sbm = '85%'
+                    endcase
+                -%}
+                <component-loader>
+                <hscroll-slider style="--swipe-basis: {{ sb }}; --swipe-basis-t: {{ sbt }}; --swipe-basis-m: {{ sbm }}">
+                    {%- comment -%} Header row carries the arrows (same anatomy as
+                        product-recommendations). Rendered even with no heading so the
+                        buttons have a home; they hide themselves when not scrollable. {%- endcomment -%}
+                    <div class="gs-title" x-flex ai="center" jc="between">
+                        <x-cell>{%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}</x-cell>
+                        <x-flex ai="center" jc="between" style="gap:var(--margin)">
+                            <button class="is-blank" style="padding:0" hscroll-button-prev aria-label="{{ 'pagination.previous' | t }}">
+                                {%- render 'global-icon' with 'arrow-left' -%}
+                            </button>
+                            <button class="is-blank" style="padding:0" hscroll-button-next aria-label="{{ 'pagination.next' | t }}">
+                                {%- render 'global-icon' with 'arrow-right' -%}
+                            </button>
+                        </x-flex>
+                    </div>
+                    <div class="wine-experts__swipe" hscroll-area>{{ expert_cards }}</div>
+                </hscroll-slider>
+                </component-loader>
+            {%- else -%}
+                {%- if section.settings.heading != blank -%}
+                    {%- comment -%} Same header anatomy as product-recommendations. {%- endcomment -%}
+                    <div class="gs-title" x-flex ai="center" jc="between">
+                        <x-cell><h2>{{ section.settings.heading }}</h2></x-cell>
+                    </div>
+                {%- endif -%}
+                <div class="wine-experts__grid" style="--cols: {{ card_count | at_most: 3 }}; --cols-t: {{ card_count | at_most: 2 }}">{{ expert_cards }}</div>
+            {%- endif -%}
+        </div>
+    </section>
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Wine expert opinions",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Expert opinions"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "info": "Swipe keeps every review on one horizontal row (drag / swipe to scroll), like the cuisine strip. Grid wraps to multiple rows.",
+      "default": "grid",
+      "options": [
+        { "value": "swipe", "label": "Swipe (1 row)" },
+        { "value": "grid", "label": "Grid (multiple rows)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "summary_style",
+      "label": "Summary text style",
+      "default": "italic",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "fold_height",
+      "label": "Truncated height",
+      "info": "Collapsed height of a review before \"Show more\" — taller means fewer words hidden. Longer reviews get the toggle; shorter ones show in full.",
+      "min": 3,
+      "max": 24,
+      "step": 0.5,
+      "unit": "rem",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "label": "Critic logo size",
+      "info": "Only applies when a critic logo is uploaded to Files (critic-<name>.png).",
+      "min": 3,
+      "max": 12,
+      "step": 0.5,
+      "unit": "rem",
+      "default": 6.5
+    },
+    {
+      "type": "header",
+      "content": "Header colors (title bar)"
+    },
+    {
+      "type": "color",
+      "id": "title_bg",
+      "label": "Header background",
+      "info": "Optional. Background of the title bar. Empty = matches the section background."
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Header text color",
+      "info": "Optional. Empty = the color scheme's text color."
+    },
+    {
+      "type": "header",
+      "content": "Section colors (body)"
+    },
+    {
+      "type": "color",
+      "id": "body_bg",
+      "label": "Background color",
+      "info": "Optional. Overrides the color scheme's background for the section body. Empty = use the scheme."
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Text color",
+      "info": "Optional. Overrides the review text, names and scores' text color. Empty = use the scheme."
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "global_color_scheme",
+      "label": "Use global color scheme",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "coretex-1",
+      "visible_if": "{{ section.settings.global_color_scheme == false }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Reads the per-critic ratings.* JSON metafields ({average, rating / average_rating, number_of_reviews, summary}). The rating summary in the product info links here."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wine expert opinions",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

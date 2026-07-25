@@ -1,64 +1,70 @@
-/* Wine product-page display: critic ratings, food pairing, serve guidance,
-   and the shop-level cuisine cross-sell. Monochrome; every color derives from
-   the active scheme (--color / --colorRGB / --bgColor) so it adapts to any
-   Bullet color scheme. */
+/* Wine product-page display: rating summary, food pairing, serve guidance,
+   expert opinions, cuisine cross-sell.
+
+   Styled in Bullet's design language (openthinking):
+   - hairline borders everywhere: var(--globalBorder), never soft shadows
+   - collapsed 1px grids: gap: var(--globalBorderWidth) + outline on cells
+     (same pattern the theme uses for search results / product grids)
+   - NO border radius (theme default is 0 — sharp corners)
+   - flat inverted bars: background var(--color) / text var(--bgColor)
+   - uppercase headings at var(--hWeight), no letter-spacing tricks
+   - section padding: var(--padding) inline, var(--margin) block */
 
 /* ---------- Shared ---------- */
 .wine-block__heading {
     font-family: var(--hFontFamily);
     font-weight: var(--hWeight);
-    font-size: calc(var(--fontSize) * .8);
-    letter-spacing: .14em;
+    font-size: var(--fontSize);
     text-transform: uppercase;
-    opacity: .65;
     margin: 0 0 var(--space-2);
 }
 
-/* ---------- A. Critic ratings ---------- */
-.wine-ratings__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.wine-rating {
+/* ---------- Provenance (under vendor): producer / origin / classification ---- */
+.wine-prov {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    max-width: 5.5rem;
+    gap: .15em;
+    font-size: calc(var(--fontSize) * .8);
+    line-height: 1.4;
+    opacity: .55;
 }
-.wine-rating__score {
-    display: flex;
+.wine-prov__line--class { margin-top: .35em; }
+
+/* ---------- A. Critic ratings — compact summary ---------- */
+.wine-ratings__summary {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 3.75rem;
-    height: 3.75rem;
-    border: var(--globalBorderSafeWidth) solid rgb(var(--colorRGB) / .35);
-    border-radius: 50%;
+    gap: .5em;
+    text-decoration: none;
+}
+.wine-ratings__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: .3em .55em;
+    background: var(--color);
+    color: var(--bgColor);
     font-family: var(--hFontFamily);
     font-weight: var(--hWeight);
-    font-size: 1.25rem;
     font-variant-numeric: lining-nums;
-    letter-spacing: .01em;
 }
-.wine-rating__score--long { font-size: .95rem; }
-.wine-rating__critic {
-    font-size: .68rem;
-    line-height: 1.25;
-    text-align: center;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    opacity: .6;
+.wine-ratings__outof { opacity: .7; }
+.wine-ratings__count { text-transform: uppercase; }
+a.wine-ratings__summary .wine-ratings__count {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+a.wine-ratings__summary:hover .wine-ratings__count { opacity: .6; }
+
+/* Smooth-scroll for the summary → experts anchor (wine pages only load this file) */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
 
 /* ---------- B. Food pairing chips ---------- */
 .wine-pairing__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1);
+    gap: var(--globalBorderWidth);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -66,14 +72,124 @@
 .wine-pairing__chip {
     display: inline-flex;
     align-items: center;
-    gap: .45em;
-    padding: .45em .9em;
-    border: var(--globalBorderSafeWidth) solid rgb(var(--colorRGB) / .25);
-    border-radius: 999px;
-    font-size: calc(var(--fontSize) * .85);
+    gap: .5em;
+    padding: .45em .8em;
+    outline: var(--globalBorder);
+    outline-offset: calc(-1 * var(--globalBorderWidth));
+    text-transform: uppercase;
     white-space: nowrap;
 }
 .wine-pairing__chip .emoji { font-size: 1em; line-height: 1; }
+.wine-pairing__chip--photo { padding: 0 .8em 0 0; }
+.wine-pairing__chip img {
+    width: 2.4em;
+    height: 2.4em;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+
+/* ---------- Critic score badges (medallion images from Files) ----------
+   Overlapping medallions like a shelf-talker cluster: each subsequent badge
+   sits on top of the previous one (natural DOM paint order). Hover lifts one to
+   the front so an overlapped score can be read. */
+.wine-badges {
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-1);
+}
+.wine-badges img {
+    height: var(--badge-s, 5rem);
+    width: auto;
+    position: relative;
+    transition: transform .15s ease;
+}
+.wine-badges img + img { margin-inline-start: calc(-1 * var(--badge-overlap, 1.2rem)); }
+.wine-badges img:hover { z-index: 2; transform: translateY(-2px); }
+@media (width <= 749px) {
+    /* keep the cluster on one line on small screens */
+    .wine-badges img { height: min(var(--badge-s, 5rem), 22vw); }
+}
+
+/* ---------- Wine detail accordions ---------- */
+/* The accordion shell (borders, summary caret, padding) comes from the theme's
+   own .accordion styling in t-product.css — only the inner content is ours. */
+
+/* One hairline per seam: the theme gives every accordion border-block and pulls
+   the next one up 1px, so between two accordions BOTH borders paint on the same
+   pixel — with a semi-transparent border color that doubles the darkness (the
+   "some lines darker" bug). Drop the top border on consecutive accordions —
+   and on one that directly follows the (bordered) collapsible description —
+   so each seam is a single border. (Theme rule is :where(), so this wins.) */
+.wine-acc + .wine-acc { border-block-start: 0; }
+.description:has(details) + .wine-acc { border-block-start: 0; }
+
+/* Optional custom padding (block setting → --acc-py/--acc-px inline vars).
+   The theme pads the SECTION block-wise but pads the summary + details-menu
+   inline-wise (accordion sections are padding-inline: 0), so each override
+   mirrors the corresponding theme selector to win on specificity. Without the
+   vars everything falls back to the theme's own tokens. */
+.product-page .bullet-product-content > product-content section.wine-acc {
+    padding-block: var(--acc-py, var(--margin));
+}
+.product-page .bullet-product-content > product-content section.wine-acc--flat {
+    padding-inline: var(--acc-px, var(--padding));
+}
+.product-page section.wine-acc details .dropdown-caret {
+    padding-inline: var(--acc-px, var(--padding));
+}
+.product-page .bullet-product-content .accordion.wine-acc details-menu {
+    padding-inline: var(--acc-px, var(--padding));
+}
+.wine-somm {
+    /* Sommelier quote: same voice as the expert-opinion quotes */
+    opacity: .8;
+    line-height: 1.55;
+    font-style: italic;
+    quotes: "\201C" "\201D" "\2018" "\2019";
+}
+.wine-somm::before { content: open-quote; }
+.wine-somm::after { content: close-quote; }
+/* Spec sheet typography: labels are small, muted, uppercase "keys"; values
+   carry the visual weight. Separation comes from row rhythm (whitespace),
+   not per-row rules — hairlines here read as clutter, and the label/value
+   contrast already delineates rows. */
+.wine-acc__lead {
+    margin-block-end: var(--space-3);
+    opacity: .8;
+    line-height: 1.55;
+}
+.wine-spec {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-block: .375rem;
+}
+.wine-spec__label {
+    font-size: calc(var(--fontSize) * .75);
+    text-transform: uppercase;
+    opacity: .55;
+    line-height: 1.3;
+}
+.wine-spec > span:last-child { line-height: 1.5; }
+@media (width <= 777px) {
+    .wine-spec { grid-template-columns: 1fr; gap: .15em; padding-block: var(--space-2); }
+}
+.wine-acc__link {
+    white-space: nowrap;
+    text-underline-offset: 3px;
+}
+.wine-somm__experts { margin-block-start: var(--space-2); }
+
+/* Arriving at #wine-experts via an anchor (Sommelier's Note link or the
+   "Rated by N experts" chip) auto-expands every truncated summary: release the
+   clamp, drop the fade, hide the now-pointless Show more buttons.
+   NB: the fade lives on `.wine-note:not(:has(…:checked)) .folder::after` — the
+   override must mirror that selector or it loses on specificity and the
+   gradient keeps covering the last lines. */
+.wine-experts:target .wine-note .folder { height: fit-content; }
+.wine-experts:target .wine-note:not(:has(input[name="folder"]:checked)) .folder::after { content: none; }
+.wine-experts:target .wine-note .expandButton { display: none; }
 
 /* ---------- C. Serve it right ---------- */
 .wine-serve__row {
@@ -85,28 +201,192 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    font-size: calc(var(--fontSize) * .9);
 }
 .wine-serve__item svg {
     width: 1.15em;
     height: 1.15em;
     flex: 0 0 auto;
-    opacity: .7;
 }
 
-/* ---------- D. Cuisine cross-sell ---------- */
+/* ---------- Full-width sections (experts + cuisine) ----------
+   Bullet section anatomy: hairline top rule, heading padded to the page
+   gutter, content grids running edge-to-edge, collapsed 1px cell borders. */
+.wine-experts,
 .wine-cuisine {
-    padding: var(--space-6) var(--padding);
-    border-top: var(--globalBorderSafeWidth) solid rgb(var(--colorRGB) / .15);
+    border-block-start: var(--globalBorder);
+    scroll-margin-top: var(--space-16);
+    /* Collapse this section's bottom edge with the next section's top border so
+       adjacent 1px rules merge into one (the theme's own section pattern). */
+    margin-block-end: calc(-1 * var(--globalBorderWidth));
 }
-.wine-cuisine__inner { max-width: 68rem; margin-inline: auto; }
-.wine-cuisine > .wine-cuisine__inner > h2 {
-    margin: 0 0 var(--space-4);
+/* Headers use the theme's own .gs-title (app.css: padded row, hairline bottom
+   border, sticky on mobile) — same anatomy as product-recommendations. Pull the
+   content up one border-width so the title's bottom rule and the first card
+   row's outline collapse into a single hairline. */
+/* .wine-experts .gs-title,
+.wine-cuisine .gs-title {
+    margin-block-end: calc(-1 * var(--globalBorderWidth));
+} */
+
+/* ---------- Per-section color overrides (experts + cuisine) ----------
+   Four optional controls per section, set inline via snippets/wine-section-colors.
+   Each rule only bites when its var is present (fallback = the theme scheme, i.e.
+   current behavior). Body bg/text ALSO remap --bgColor/--color on the section (done
+   in the snippet), so the note-fade gradient and plain text inherit the new body
+   colors automatically. The section <h2> heading is the exception: the theme
+   colors every <hN> with a SEPARATE var, --hColor (app.css
+   ".h1..h6,h1..h6 { color: var(--hColor) }"), which --color does NOT touch. That
+   heading lives in the title bar, so we remap --hColor on .gs-title to follow the
+   header text color. (The critic names / cuisine labels only borrow --hFontFamily,
+   not --hColor — they're plain spans, so --color already covers them.) */
+.wine-experts,
+.wine-cuisine {
+    background-color: var(--wine-body-bg, transparent);
+}
+.wine-experts .gs-title,
+.wine-cuisine .gs-title {
+    /* Fallback --bgColor (not transparent) so the mobile sticky header stays
+       opaque when no custom header bg is set. */
+    background: var(--wine-title-bg, var(--bgColor));
+    color: var(--wine-title-color, var(--color));
+    /* The <h2> heading uses --hColor (not the inherited `color`); remap it here so
+       it follows the header text setting. Falls back to the scheme heading color. */
+    --hColor: var(--wine-title-color, var(--hColor));
+}
+/* Prev/next arrows: the icon SVGs are stroke:currentColor, so tie them to the
+   header text color explicitly. They already inherit .gs-title's color, but being
+   direct makes it robust against future button color rules. The dimmed
+   not-scrollable state (app.css) is opacity, so it still composes. */
+.wine-experts .gs-title :where([hscroll-button-prev], [hscroll-button-next]),
+.wine-cuisine .gs-title :where([hscroll-button-prev], [hscroll-button-next]) {
+    color: var(--wine-title-color, var(--color));
+}
+
+/* ---------- Expert opinions ---------- */
+/* --cols is set inline by the section: number of cards, capped at 3.
+   1 rating = full width, 2 = halves, 3+ = thirds (wrapping rows). */
+.wine-experts__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: var(--globalBorderWidth);
+}
+@media (width <= 1023px) {
+    .wine-experts__grid { grid-template-columns: repeat(var(--cols-t, 2), minmax(0, 1fr)); }
+}
+@media (width <= 777px) {
+    .wine-experts__grid { grid-template-columns: 1fr; }
+}
+/* Swipe layout: uses the theme's native <hscroll-slider> (m-hscroll.js) for
+   drag-to-scroll + prev/next arrows + snap. app.css already hides the scrollbar
+   and shows/dims the arrows via hscroll-slider[scrollable]. Here we only set the
+   scroll box, the desktop grab cursor, and the count-aware card widths.
+   --swipe-basis* are inherited from <hscroll-slider> (set inline by the section). */
+.wine-experts--swipe hscroll-slider { display: block; }
+.wine-experts__swipe[hscroll-area] {
+    display: flex;
+    gap: var(--globalBorderWidth);
+    /* Contained: the row scrolls internally but is capped at the section width,
+       so it never widens the page or triggers body horizontal scroll. */
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    /* Desktop mouse affordance: grab cursor. m-hscroll.js drives the drag by
+       adjusting scrollLeft on mousedown/move and suppresses the trailing click,
+       so a drag never fires a card's "Show more". Touch devices just swipe. */
+    cursor: grab;
+    /* Close the row with the same hairline the sections use — the scroll
+       container clips the next section's collapsing top border, so draw it here. */
+    border-block-end: var(--globalBorder);
+}
+.wine-experts__swipe[hscroll-area]:active { cursor: grabbing; }
+.wine-experts__swipe[hscroll-area] > .wine-expert {
+    flex: 0 0 var(--swipe-basis, calc((100% - 2 * var(--globalBorderWidth)) / 3));
+    scroll-snap-align: start;
+    min-width: 0;
+}
+@media (width <= 1023px) {
+    .wine-experts__swipe[hscroll-area] > .wine-expert { flex-basis: var(--swipe-basis-t, calc((100% - var(--globalBorderWidth)) / 2)); }
+}
+@media (width <= 777px) {
+    .wine-experts__swipe[hscroll-area] > .wine-expert { flex-basis: var(--swipe-basis-m, 85%); }
+    /* Coarse pointers (touch) don't need the grab cursor. */
+    .wine-experts__swipe[hscroll-area] { cursor: default; }
+}
+.wine-expert {
+    outline: var(--globalBorder);
+    padding: var(--mardding) var(--padding);
+}
+.wine-expert__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.wine-expert__score {
+    display: inline-flex;
+    padding: .35em .6em;
+    background: var(--color);
+    color: var(--bgColor);
+    font-family: var(--hFontFamily);
+    font-weight: var(--hWeight);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+}
+.wine-expert__who { display: flex; flex-direction: column; gap: .15em; min-width: 0; }
+.wine-expert__name {
+    font-family: var(--hFontFamily);
+    font-weight: var(--hWeight);
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+.wine-expert__date,
+.wine-expert__avg {
+    font-size: calc(var(--fontSize) * .75);
+    text-transform: uppercase;
+    opacity: .6;
+}
+.wine-expert__logo {
+    margin-inline-start: auto;
+    width: var(--logo-w, 6.5rem);
+    max-width: 40%;
+    height: auto;
+    flex: 0 0 auto;
+}
+.wine-expert__text {
+    margin: var(--space-2) 0 0;
+    line-height: 1.55;
+    /* Same muted tone as the cuisine pairing notes */
+    opacity: .8;
+    /* Critic quotes get real curly quotation marks (nested pairs too) */
+    quotes: "\201C" "\201D" "\2018" "\2019";
+}
+.wine-expert__text::before { content: open-quote; }
+.wine-expert__text::after { content: close-quote; }
+.wine-expert__text--italic { font-style: italic; }
+/* Truncated summaries: keep the same top offset as plain ones. */
+.wine-expert .wine-note { margin-top: var(--space-2); }
+
+/* ---------- Cuisine cross-sell ---------- */
+.wine-cuisine__cat > header,
+.wine-cuisine__strategy,
+.wine-cuisine__note { padding-inline: var(--padding); }
+
+.wine-cuisine__occasion-heading {
+    margin: var(--margin) 0 var(--margin);
+    padding-inline: var(--padding);
+    padding-block-start: var(--margin);
+    border-block-start: var(--globalBorder);
+    text-transform: uppercase;
+    font-weight: var(--hWeight);
+    font-size: var(--fontSize);
 }
 .wine-cuisine__cat + .wine-cuisine__cat {
-    margin-top: var(--space-5);
-    padding-top: var(--space-5);
-    border-top: var(--globalBorderSafeWidth) solid rgb(var(--colorRGB) / .12);
+    margin-top: var(--margin);
+    padding-top: var(--margin);
+    border-block-start: var(--globalBorder);
 }
 .wine-cuisine__cat > header {
     display: flex;
@@ -116,7 +396,8 @@
 }
 .wine-cuisine__cat h3 {
     margin: 0;
-    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: calc(var(--fontSize) * 1.1);
 }
 .wine-cuisine__dishes {
     display: flex;
@@ -126,38 +407,241 @@
     padding: 0;
     list-style: none;
     font-size: calc(var(--fontSize) * .8);
-    letter-spacing: .08em;
     text-transform: uppercase;
-    opacity: .55;
+    opacity: .6;
 }
 .wine-cuisine__dishes li:not(:last-child)::after { content: "·"; margin-inline-start: .35em; }
+
+/* --- Dish scroll strip: ONE horizontal band, cuisines as labelled groups ---
+   (French | Asian | Local …), each group a bordered cell with circular dish
+   thumbnails in a row. Auto-scrolls via Bullet's <bullet-marquee>, or sits
+   static (manual swipe). --dish-size / --dish-gap come from section settings. */
+.wine-dishscroll {
+    width: 100%;
+    overflow: hidden;
+    border-block: var(--globalBorder);
+    /* Flush top (collapses with .gs-title's bottom rule) and flush bottom
+       (collapses with the next section's top border) — single hairlines. */
+    margin: 0;
+}
+.wine-dishgroups { display: flex; width: max-content; align-items: stretch; }
+
+/* STATIC motion: cuisine boxes as a responsive column grid (same 3/2/1 system
+   as the expert-opinions grid), not a horizontal strip. Dishes wrap inside each
+   box, and the wine's rationale prints beneath them. */
+.wine-dishscroll--static { overflow: visible; border-block: 0; }
+.wine-dishscroll--static .wine-dishgroups {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: var(--globalBorderWidth);
+    width: auto;
+}
+@media (width <= 1023px) {
+    .wine-dishscroll--static .wine-dishgroups { grid-template-columns: repeat(var(--cols-t, 2), minmax(0, 1fr)); }
+}
+@media (width <= 777px) {
+    .wine-dishscroll--static .wine-dishgroups { grid-template-columns: 1fr; }
+}
+.wine-dishscroll--static .wine-dishgroup {
+    outline: var(--globalBorder);
+    border-inline-end: 0;
+    min-width: 0;
+}
+.wine-dishscroll--static .wine-dishgroup__items { flex-wrap: wrap; }
+
+.wine-dishgroup__note {
+    margin: var(--space-1) 0 0;
+    line-height: 1.5;
+    opacity: .8;
+}
+/* "Show more" truncation for long rationale notes — the SAME folder pattern as
+   the theme's "Truncate description" (t-product.css): clip to 3 line-heights
+   with a bottom gradient fade, checkbox + .expandButton to expand (button
+   disappears once open, like the theme). Only wraps notes long enough to need
+   it; short notes render plain. */
+.wine-note { display: block; margin: var(--space-1) 0 0; }
+.wine-note .folder {
+    display: block;
+    position: relative;
+    overflow: clip;
+    /* Collapsed height before "Show more". --fold-height is set inline per-section
+       (experts / cuisine "Truncated height" rem setting); taller = fewer words
+       hidden. Falls back to ~3 lines if unset. */
+    height: var(--fold-height, 3lh);
+    margin: 0;
+}
+.wine-note:not(:has(input[name="folder"]:checked)) .folder::after {
+    content: "";
+    width: 100%;
+    height: 2lh;
+    background: linear-gradient(to top, var(--bgColor), transparent);
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 2;
+}
+.wine-note:has(input[name="folder"]:checked) .folder { height: fit-content; }
+.wine-note:has(input[name="folder"]:checked) .expandButton { display: none; }
+.wine-note .expandButton { width: fit-content; margin: 0; padding: 0; text-transform: none; }
+.wine-note:has(input[name="folder"]:focus-visible) .expandButton { outline: var(--a11yOutline); }
+
+.wine-dishgroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--mardding) var(--padding);
+    border-inline-end: var(--globalBorder);
+    min-width: var(--group-w, auto); /* section setting; unset = fit content */
+}
+.wine-dishgroup__label {
+    font-family: var(--hFontFamily);
+    font-weight: var(--hWeight);
+    text-transform: uppercase;
+    font-size: calc(var(--fontSize));
+}
+.wine-dishgroup__items {
+    display: flex;
+    justify-content: flex-start; /* left-aligned by default */
+    gap: var(--dish-gap, var(--mardding));
+    margin: 0;
+    padding: 10px 0 0;
+    list-style: none;
+}
+/* Auto-scroll marquee only: spread dishes across a (possibly wide) box. The
+   grid + swipe layouts keep them left-packed. */
+bullet-marquee.wine-dishscroll .wine-dishgroup__items { justify-content: space-between; }
+bullet-marquee.wine-dishscroll .wine-dishgroup__items:has(> .wine-dish:only-child) { justify-content: space-around; }
+
+/* SWIPE motion: one row, manual horizontal scroll (swipe on touch). Cards keep
+   the SAME 3/2/1 column widths as the grid layout — exactly 3 per view on
+   desktop, 2 on tablet, 1 (with a peek) on mobile — extra cuisines scroll.
+   Classic carousel pattern: scroller > 100%-wide flex row > 1/3-basis slides. */
+.wine-dishscroll--swipe {
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-block: 0;
+    /* Hidden scrollbar — the peeking 4th card is the scroll affordance. */
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    /* Desktop mouse affordance: grab cursor. Driven by the same <hscroll-slider>
+       (m-hscroll.js) as Expert opinions — drag adjusts scrollLeft and the trailing
+       click is suppressed, so a drag never triggers a card link. Touch just swipes. */
+    cursor: grab;
+    width: 100%;
+    max-width: 100%;
+}
+.wine-dishscroll--swipe:active { cursor: grabbing; }
+.wine-dishscroll--swipe::-webkit-scrollbar { display: none; }
+.wine-dishscroll--swipe .wine-dishgroups {
+    width: 100%;
+    gap: var(--globalBorderWidth);
+}
+/* Card widths come from the section (count-aware): 1 pairing = 100%,
+   2 = halves, 3 = thirds, 4+ = slightly-narrow thirds so the 4th peeks. */
+.wine-dishscroll--swipe .wine-dishgroup {
+    outline: var(--globalBorder);
+    border-inline-end: 0;
+    min-width: 0;
+    flex: 0 0 var(--swipe-basis, calc((100% - 2 * var(--globalBorderWidth)) / 3));
+    scroll-snap-align: start;
+}
+@media (width <= 1023px) {
+    .wine-dishscroll--swipe .wine-dishgroup { flex-basis: var(--swipe-basis-t, calc((100% - var(--globalBorderWidth)) / 2)); }
+}
+@media (width <= 777px) {
+    .wine-dishscroll--swipe .wine-dishgroup { flex-basis: var(--swipe-basis-m, 85%); }
+    /* Coarse pointers (touch) don't need the grab cursor. */
+    .wine-dishscroll--swipe { cursor: default; }
+}
+.wine-dishscroll--swipe .wine-dishgroup__items { flex-wrap: wrap; }
+
+/* Individual dish: circular photo + small-caps caption */
+.wine-dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    width: var(--dish-size, 6.5rem);
+    flex: 0 0 auto;
+    text-align: center;
+}
+.wine-dish__thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    outline: var(--globalBorder);
+    outline-offset: calc(-1 * var(--globalBorderWidth));
+    border-radius: 50%;
+    overflow: hidden;
+}
+.wine-dish__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wine-dish__name {
+    font-size: calc(var(--fontSize) * .75);
+    line-height: 1.25;
+    text-transform: uppercase;
+    opacity: .75;
+}
+/* Photo-less dishes: bordered name chip (no broken image) */
+.wine-dish--nophoto {
+    width: auto;
+    justify-content: center;
+    align-self: center;
+    padding: .5em .8em;
+    outline: var(--globalBorder);
+    outline-offset: calc(-1 * var(--globalBorderWidth));
+    border-radius: var(--radius-2);
+}
+.wine-dish--nophoto .wine-dish__name { opacity: 1; white-space: nowrap; }
+
+/* Bullet marquee mechanics — normally live in s-sections.css, which this page
+   does NOT load, so the essentials are duplicated here (harmless if that file is
+   also present). Without them <bullet-marquee> has no layout and its copies
+   stack vertically. */
+bullet-marquee.wine-dishscroll { display: grid; }
+@media (prefers-reduced-motion: no-preference) {
+    bullet-marquee.wine-dishscroll[go] { grid: auto / auto-flow max-content; min-width: min-content; }
+    bullet-marquee.wine-dishscroll[go] .projectile { animation: bulletMarquee var(--bullet-speed, 0s) linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+    /* No animation: show a single static set of groups instead of stacked copies. */
+    bullet-marquee.wine-dishscroll .projectile:not(:first-of-type) { display: none; }
+    bullet-marquee.wine-dishscroll { overflow-x: auto; }
+}
+bullet-marquee.wine-dishscroll[bullet-pause="true"]:where(:hover, :focus-within) .projectile { animation-play-state: paused; }
+bullet-marquee.wine-dishscroll[bullet-reverse="true"] .projectile { animation-direction: reverse; }
+@keyframes bulletMarquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .wine-cuisine__strategy {
     margin: var(--space-2) 0 0;
-    max-width: 52rem;
-    opacity: .85;
+    max-width: 72ch;
 }
 .wine-cuisine__note {
     margin: var(--space-2) 0 0;
-    max-width: 52rem;
+    max-width: 72ch;
     font-style: italic;
-    font-size: calc(var(--fontSize) * .85);
-    opacity: .6;
+    font-size: calc(var(--fontSize));
+    opacity: .65;
 }
 .wine-cuisine__cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: var(--space-3);
-    margin: var(--space-4) 0 0;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: var(--globalBorderWidth);
+    margin: var(--margin) 0 0;
     padding: 0;
     list-style: none;
 }
-.wine-cuisine__card {
-    border: var(--globalBorderSafeWidth) solid rgb(var(--colorRGB) / .15);
-    border-radius: var(--radius-2);
-    padding: var(--space-3);
-    transition: border-color .2s ease;
+@media (width <= 1023px) {
+    .wine-cuisine__cards { grid-template-columns: repeat(var(--cols-t, 2), minmax(0, 1fr)); }
 }
-.wine-cuisine__card:hover { border-color: rgb(var(--colorRGB) / .45); }
+@media (width <= 777px) {
+    .wine-cuisine__cards { grid-template-columns: 1fr; }
+}
+.wine-cuisine__card {
+    outline: var(--globalBorder);
+    padding: var(--mardding) var(--padding);
+}
 .wine-cuisine__card > a {
     display: flex;
     gap: var(--space-3);
@@ -168,19 +652,20 @@
     width: 4.5rem;
     height: auto;
     flex: 0 0 auto;
-    border-radius: calc(var(--radius-2) / 2);
 }
 .wine-cuisine__cardtitle {
     display: block;
     font-family: var(--hFontFamily);
     font-weight: var(--hWeight);
+    text-transform: uppercase;
     line-height: 1.3;
 }
+.wine-cuisine__card:hover .wine-cuisine__cardtitle { text-decoration: underline; text-underline-offset: 3px; }
 .wine-cuisine__style {
     display: block;
     margin-top: .2em;
     font-size: calc(var(--fontSize) * .8);
-    letter-spacing: .05em;
+    text-transform: uppercase;
     opacity: .6;
 }
 .wine-cuisine__price {
@@ -190,12 +675,21 @@
 }
 .wine-cuisine__rationale {
     margin: var(--space-2) 0 0;
-    font-size: calc(var(--fontSize) * .85);
+    font-size: calc(var(--fontSize));
     line-height: 1.5;
-    opacity: .7;
+    opacity: .75;
 }
 
-@media (max-width: 749px) {
-    .wine-rating__score { width: 3.25rem; height: 3.25rem; font-size: 1.1rem; }
-    .wine-cuisine { padding-inline: var(--space-3); }
-}
+/* ----------------------------------------------------------------
+   Optional per-block price color / size override.
+   Vars are emitted inline on #price-<id>.wine-price-custom only when
+   the merchant enables "Custom price color & size"; absent = theme
+   defaults, so non-wine products are untouched.
+   ---------------------------------------------------------------- */
+.wine-price-custom .price-item { color: var(--price-color, inherit); }
+.wine-price-custom coretex-price { font-size: var(--price-size, inherit); }
+.wine-price-custom .price-item { font-size: inherit; }
+/* Keep the struck-through compare-at price proportional, not literal. */
+.wine-price-custom .price-item.regular.oldPrice,
+.wine-price-custom .price-item.regular s,
+.wine-price-custom s.price-item.regular { font-size: .7em; }

@@ -12,29 +12,222 @@
 {%- endcomment -%}
 
 {%- case part -%}
-{%- when 'ratings' -%}
-    {%- comment -%} A. Critic ratings — own typography only, no critic logos.
-        Blank values mean "no verified score": skip the critic entirely. {%- endcomment -%}
-    {%- assign critic_map = 'james_suckling|James Suckling,wine_advocate|Wine Advocate,wine_spectator|Wine Spectator,wine_enthusiast|Wine Enthusiast,decanter|Decanter,jeb_dunnuck|Jeb Dunnuck,vinous|Vinous,tastingbook|Tastingbook,cellartracker|CellarTracker' | split: ',' -%}
-    {%- capture rating_badges -%}
+{%- when 'badges' -%}
+    {%- comment -%} Critic score medallions. For each critic with a score, looks
+        for a Files upload named <critic-handle>-<score>.png (e.g. decanter-94.png,
+        wine-enthusiast-95.png; decimal scores also try the rounded-down integer,
+        so CellarTracker 93.2 matches cellartracker-93.png). Renders nothing when
+        no badge files exist. Static dot access per critic — dynamic bracket
+        access returns an untyped drop (see ratings gotcha). {%- endcomment -%}
+    {%- assign critic_map = 'james_suckling|James Suckling,wine_advocate|Wine Advocate,wine_spectator|Wine Spectator,wine_enthusiast|Wine Enthusiast,decanter|Decanter,jeb_dunnuck|Jeb Dunnuck,vinous|Vinous,tastingbook|Tastingbook,cellartracker|CellarTracker,wine_searcher|Wine-Searcher' | split: ',' -%}
+    {%- capture badge_imgs -%}
         {%- for critic in critic_map -%}
             {%- assign parts = critic | split: '|' -%}
-            {%- assign score = product.metafields.ratings[parts.first].value | strip -%}
-            {%- if score != blank -%}
-                <li class="wine-rating">
-                    <span class="wine-rating__score{% if score.size > 3 %} wine-rating__score--long{% endif %}">{{ score }}</span>
-                    <span class="wine-rating__critic">{{ parts.last }}</span>
-                </li>
+            {%- liquid
+                assign r = blank
+                case parts.first
+                    when 'james_suckling'
+                        assign r = product.metafields.ratings.james_suckling.value
+                    when 'wine_advocate'
+                        assign r = product.metafields.ratings.wine_advocate.value
+                    when 'wine_spectator'
+                        assign r = product.metafields.ratings.wine_spectator.value
+                    when 'wine_enthusiast'
+                        assign r = product.metafields.ratings.wine_enthusiast.value
+                    when 'decanter'
+                        assign r = product.metafields.ratings.decanter.value
+                    when 'jeb_dunnuck'
+                        assign r = product.metafields.ratings.jeb_dunnuck.value
+                    when 'vinous'
+                        assign r = product.metafields.ratings.vinous.value
+                    when 'tastingbook'
+                        assign r = product.metafields.ratings.tastingbook.value
+                    when 'cellartracker'
+                        assign r = product.metafields.ratings.cellartracker.value
+                    when 'wine_searcher'
+                        assign r = product.metafields.ratings.wine_searcher.value
+                endcase
+
+                assign badge = blank
+                if r != blank
+                    assign score = r.rating | default: r.average_rating
+                    if score != blank
+                        assign critic_handle = parts.first | replace: '_', '-'
+                        assign score_str = score | append: ''
+                        assign badge_exts = 'png,webp,jpg' | split: ','
+                        # exact score first (cellartracker-93.2.*), then rounded-down (cellartracker-93.*)
+                        assign badge_base = critic_handle | append: '-' | append: score_str
+                        for ext in badge_exts
+                            if badge == blank
+                                assign badge_name = badge_base | append: '.' | append: ext
+                                if images[badge_name].src
+                                    assign badge = images[badge_name]
+                                endif
+                            endif
+                        endfor
+                        if badge == blank and score_str contains '.'
+                            assign score_int = score | floor
+                            assign badge_base = critic_handle | append: '-' | append: score_int
+                            for ext in badge_exts
+                                if badge == blank
+                                    assign badge_name = badge_base | append: '.' | append: ext
+                                    if images[badge_name].src
+                                        assign badge = images[badge_name]
+                                    endif
+                                endif
+                            endfor
+                        endif
+                    endif
+                endif
+            -%}
+            {%- if badge != blank -%}
+                <img
+                    src="{{ badge | image_url: width: 300 }}"
+                    srcset="{{ badge | image_url: width: 300 }} 1x, {{ badge | image_url: width: 600 }} 2x"
+                    alt="{{ parts.last }} {{ score }} points"
+                    width="150" height="{{ 150 | divided_by: badge.aspect_ratio | round }}"
+                    loading="lazy">
             {%- endif -%}
         {%- endfor -%}
     {%- endcapture -%}
-    {%- if rating_badges != blank -%}
-        <section class="wine-ratings" {{ block.shopify_attributes }}>
-            {%- if block.settings.heading != blank -%}
-                <h3 class="wine-block__heading">{{ block.settings.heading }}</h3>
-            {%- endif -%}
-            <ul class="wine-ratings__list" role="list">{{ rating_badges }}</ul>
+    {%- if badge_imgs != blank -%}
+        <section class="wine-badges" {{ block.shopify_attributes }} style="--badge-s: {{ block.settings.badge_size }}rem; --badge-overlap: {{ block.settings.badge_overlap }}rem">
+            {{ badge_imgs }}
         </section>
+    {%- endif -%}
+
+{%- when 'provenance' -%}
+    {%- comment -%} Subtle provenance lines under the vendor: producer,
+        "region, country", classification — from the wine.* metafields.
+        Each line has its own show/hide setting; hides entirely on non-wines. {%- endcomment -%}
+    {%- liquid
+        assign prov_producer = ''
+        assign prov_origin = ''
+        assign prov_class = ''
+        if block.settings.show_producer
+            assign prov_producer = product.metafields.wine.producer.value
+        endif
+        if block.settings.show_origin
+            assign origin_parts = ''
+            if product.metafields.wine.region.value != blank
+                assign origin_parts = product.metafields.wine.region.value
+            endif
+            if product.metafields.wine.country.value != blank
+                if origin_parts != blank
+                    assign origin_parts = origin_parts | append: ', ' | append: product.metafields.wine.country.value
+                else
+                    assign origin_parts = product.metafields.wine.country.value
+                endif
+            endif
+            assign prov_origin = origin_parts
+        endif
+        if block.settings.show_classification
+            assign prov_class = product.metafields.wine.classification.value
+        endif
+    -%}
+    {%- if prov_producer != blank or prov_origin != blank or prov_class != blank -%}
+        <section class="wine-prov" {{ block.shopify_attributes }}>
+            {%- if prov_producer != blank -%}<span class="wine-prov__line">{{ prov_producer }}</span>{%- endif -%}
+            {%- if prov_origin != blank -%}<span class="wine-prov__line">{{ prov_origin }}</span>{%- endif -%}
+            {%- if prov_class != blank -%}<span class="wine-prov__line wine-prov__line--class">{{ prov_class }}</span>{%- endif -%}
+        </section>
+    {%- endif -%}
+
+{%- when 'ratings' -%}
+    {%- comment -%} A. Critic ratings — compact summary: score (or range) badge
+        + "Rated by N experts" link that scrolls to the #wine-experts section.
+        Each ratings.<critic> metafield is a JSON object:
+          average source:  {average: true,  rating: 93, number_of_reviews: 63, summary: "…"}
+          single critic:   {average: false, average_rating: 93, summary: "…"}
+        The score is read from rating OR average_rating (whichever is present);
+        legacy plain-text scores ("98", "94-96") still work. Falls back to
+        wine.ratings.critic_aggregate (unlinked, labelled honestly). {%- endcomment -%}
+    {%- assign critic_map = 'james_suckling|James Suckling,wine_advocate|Wine Advocate,wine_spectator|Wine Spectator,wine_enthusiast|Wine Enthusiast,decanter|Decanter,jeb_dunnuck|Jeb Dunnuck,vinous|Vinous,tastingbook|Tastingbook,cellartracker|CellarTracker,wine_searcher|Wine-Searcher' | split: ',' -%}
+    {%- liquid
+        assign expert_count = 0
+        assign min_s = 1000
+        assign max_s = -1
+
+        for critic in critic_map
+            assign parts = critic | split: '|'
+            # Static dot access per critic — dynamic bracket access
+            # (metafields.ratings[key].value) returns an untyped drop whose JSON
+            # properties (r.rating etc.) resolve to nil. Do NOT "simplify" this
+            # back into a dynamic lookup.
+            case parts.first
+                when 'james_suckling'
+                    assign r = product.metafields.ratings.james_suckling.value
+                when 'wine_advocate'
+                    assign r = product.metafields.ratings.wine_advocate.value
+                when 'wine_spectator'
+                    assign r = product.metafields.ratings.wine_spectator.value
+                when 'wine_enthusiast'
+                    assign r = product.metafields.ratings.wine_enthusiast.value
+                when 'decanter'
+                    assign r = product.metafields.ratings.decanter.value
+                when 'jeb_dunnuck'
+                    assign r = product.metafields.ratings.jeb_dunnuck.value
+                when 'vinous'
+                    assign r = product.metafields.ratings.vinous.value
+                when 'tastingbook'
+                    assign r = product.metafields.ratings.tastingbook.value
+                when 'cellartracker'
+                    assign r = product.metafields.ratings.cellartracker.value
+                when 'wine_searcher'
+                    assign r = product.metafields.ratings.wine_searcher.value
+            endcase
+            if r != blank
+                assign score = r.rating | default: r.average_rating
+                if score == blank and r.summary == blank
+                    # Legacy plain-text value ("98", "94-96") — the whole value
+                    # is the score. The size guard stops an unexpected object
+                    # dump from ever being treated as a score.
+                    assign r_str = r | append: ''
+                    if r_str.size < 12
+                        assign score = r_str
+                    endif
+                endif
+                if score != blank or r.summary != blank
+                    assign expert_count = expert_count | plus: 1
+                endif
+                # Fold the score into min/max (ranges like "94-96" contribute both ends)
+                assign ends = score | append: '' | split: '-'
+                for e in ends
+                    assign n = e | strip | plus: 0
+                    if n > 0 and n <= 100
+                        if n < min_s
+                            assign min_s = n
+                        endif
+                        if n > max_s
+                            assign max_s = n
+                        endif
+                    endif
+                endfor
+            endif
+            assign r = blank
+        endfor
+    -%}
+    {%- if expert_count > 0 -%}
+        <section class="wine-ratings" {{ block.shopify_attributes }}>
+            <a href="#wine-experts" class="wine-ratings__summary no-style">
+                {%- if max_s > -1 -%}
+                    <span class="wine-ratings__badge">{% if max_s > min_s %}{{ min_s }}-{{ max_s }}{% else %}{{ max_s }}{% endif %}</span>
+                    <span class="wine-ratings__outof">/ 100</span>
+                {%- endif -%}
+                <span class="wine-ratings__count">Rated by {{ expert_count }} expert{% if expert_count > 1 %}s{% endif %} &rsaquo;</span>
+            </a>
+        </section>
+    {%- else -%}
+        {%- assign agg = product.metafields.wine.ratings.value.critic_aggregate -%}
+        {%- if agg != blank -%}
+            <section class="wine-ratings" {{ block.shopify_attributes }}>
+                <span class="wine-ratings__summary">
+                    <span class="wine-ratings__badge">{{ agg }}</span>
+                    <span class="wine-ratings__outof">/ 100</span>
+                    <span class="wine-ratings__count">Critic aggregate</span>
+                </span>
+            </section>
+        {%- endif -%}
     {%- endif -%}
 
 {%- when 'pairing' -%}
@@ -46,6 +239,27 @@
             <ul class="wine-pairing__chips" role="list">
                 {%- for item in foods -%}
                     {%- liquid
+                        # Dish photo lookup: upload a file named
+                        # pairing-<dish-handle>.jpg/.png/.webp in Admin → Content →
+                        # Files (e.g. "Char Kway Teow" → pairing-char-kway-teow.jpg)
+                        # and the chip shows the photo; otherwise emoji fallback.
+                        assign dish_handle = item | handleize
+                        assign dish_img = blank
+                        assign img_name = 'pairing-' | append: dish_handle | append: '.jpg'
+                        if images[img_name].src
+                            assign dish_img = images[img_name]
+                        else
+                            assign img_name = 'pairing-' | append: dish_handle | append: '.png'
+                            if images[img_name].src
+                                assign dish_img = images[img_name]
+                            else
+                                assign img_name = 'pairing-' | append: dish_handle | append: '.webp'
+                                if images[img_name].src
+                                    assign dish_img = images[img_name]
+                                endif
+                            endif
+                        endif
+
                         assign f = item | downcase
                         assign icon = '🍽️'
                         if f contains 'steak' or f contains 'beef' or f contains 'ribeye' or f contains 'tagliata' or f contains 'wagyu'
@@ -64,7 +278,14 @@
                             assign icon = '🍄'
                         endif
                     -%}
-                    <li class="wine-pairing__chip"><span class="emoji" aria-hidden="true">{{ icon }}</span>{{ item }}</li>
+                    <li class="wine-pairing__chip{% if dish_img != blank %} wine-pairing__chip--photo{% endif %}">
+                        {%- if dish_img != blank -%}
+                            <img src="{{ dish_img | image_url: width: 96 }}" srcset="{{ dish_img | image_url: width: 96 }} 1x, {{ dish_img | image_url: width: 192 }} 2x" alt="" width="48" height="48" loading="lazy">
+                        {%- else -%}
+                            <span class="emoji" aria-hidden="true">{{ icon }}</span>
+                        {%- endif -%}
+                        {{ item }}
+                    </li>
                 {%- endfor -%}
             </ul>
         </section>

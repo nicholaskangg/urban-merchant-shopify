@@ -9,12 +9,52 @@
  */
 {
   "sections": {
+    "gs_hero_text_xcin7X": {
+      "type": "gs-hero-text",
+      "blocks": {
+        "text_hK6ciF": {
+          "type": "text",
+          "settings": {
+            "body": "<p>{{ collection.title }}</p><p></p>",
+            "size": 8,
+            "sizeMob": 4
+          }
+        }
+      },
+      "block_order": [
+        "text_hK6ciF"
+      ],
+      "name": "Hero text",
+      "settings": {
+        "alignment": "center",
+        "global_color_scheme": true,
+        "color_scheme": ""
+      }
+    },
     "main": {
       "type": "t-collection",
-      "settings": {}
+      "settings": {
+        "showFeatImg": false,
+        "showDescription": false,
+        "showFilters": true,
+        "filtersDetached": true,
+        "collection_list": [],
+        "show_product_counts": false,
+        "show_category_image": false,
+        "related_collections": false,
+        "related_collections_show_product_counts": false,
+        "related_collections_show_category_image": false,
+        "suggestedLinklist": "",
+        "quickTags": true,
+        "pagination": "classic",
+        "prodXpage": 15,
+        "global_color_scheme": true,
+        "color_scheme": ""
+      }
     }
   },
   "order": [
+    "gs_hero_text_xcin7X",
     "main"
   ]
 }

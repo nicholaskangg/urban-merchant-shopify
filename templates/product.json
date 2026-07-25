@@ -32,10 +32,6 @@
           "type": "price",
           "settings": {}
         },
-        "wine_ratings": {
-          "type": "wine_ratings",
-          "settings": {}
-        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {}
@@ -46,14 +42,6 @@
         },
         "share": {
           "type": "share",
-          "settings": {}
-        },
-        "wine_pairing": {
-          "type": "wine_pairing",
-          "settings": {}
-        },
-        "wine_serve": {
-          "type": "wine_serve",
           "settings": {}
         },
         "collapsible_tab": {
@@ -67,18 +55,11 @@
         "subtitle",
         "description",
         "price",
-        "wine_ratings",
         "variant_picker",
         "buy_buttons",
         "share",
-        "wine_pairing",
-        "wine_serve",
         "collapsible_tab"
       ],
-      "settings": {}
-    },
-    "wine-cuisine": {
-      "type": "wine-cuisine",
       "settings": {}
     },
     "product-recommendations": {
@@ -88,7 +69,6 @@
   },
   "order": [
     "main",
-    "wine-cuisine",
     "product-recommendations"
   ]
 }

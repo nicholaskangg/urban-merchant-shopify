@@ -1,0 +1,220 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "t-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "wine_provenance": {
+          "type": "wine_provenance",
+          "disabled": true,
+          "settings": {
+            "show_producer": true,
+            "show_origin": true,
+            "show_classification": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "subtitle": {
+          "type": "subtitle",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "table_grid": false,
+            "swatch_shape": "none",
+            "show_text": false,
+            "size_chart": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {
+            "heading": ""
+          }
+        },
+        "wine_badges": {
+          "type": "wine_badges",
+          "settings": {
+            "badge_size": 7.5,
+            "badge_overlap": 1.2
+          }
+        },
+        "wine_ratings": {
+          "type": "wine_ratings",
+          "settings": {
+            "heading": ""
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "collapsible_desc": false,
+            "heading": "Description",
+            "checked": false,
+            "folder": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "hidePriceSold": false,
+            "custom_price_style": true,
+            "price_color": "",
+            "price_size": 2.5,
+            "show_sale": true,
+            "sale_badge_style": "label-percentage",
+            "sale_badge_direction": "row",
+            "sale_badge_order": "3",
+            "sale_badge_bold": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "floatButtonShow": true,
+            "floatButtonShowPrice": true,
+            "show_dynamic_checkout": true,
+            "show_addtocart_as_primary": false,
+            "show_pickup_availability": true,
+            "show_gift_card_recipient": false,
+            "button_bg": "#000000",
+            "button_color": "#ffffff",
+            "button_border": "rgba(0,0,0,0)"
+          }
+        },
+        "wine_details": {
+          "type": "wine_details",
+          "settings": {
+            "display_somm": "closed",
+            "display_tasting": "closed",
+            "display_blend": "closed",
+            "display_serving": "closed",
+            "display_shipping": "hidden",
+            "display_brand": "closed",
+            "custom_padding": true,
+            "acc_padding_y": 1.5,
+            "acc_padding_x": 1.9,
+            "heading_somm": "Sommelier's Note",
+            "somm_experts_link": true,
+            "somm_experts_label": "See what the experts say",
+            "heading_tasting": "Tasting Notes & Specs",
+            "heading_blend": "Blend & Terroir",
+            "heading_serving": "Serving & Care",
+            "heading_shipping": "Shipping & Packaging",
+            "shipping_content": "<p><strong>Storage & Delivery:</strong> Shipped strictly via temperature-controlled logistics (15°C) to protect wine integrity.</p><p><strong>Provenance Guarantee:</strong> Sourced directly from professional bonded cellars with verified storage history.</p><p><strong>Returns & Corkage:</strong> Full replacement guarantee in the rare instance of cork defect or transit damage.</p>",
+            "heading_brand": "About the Brand"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "wine_provenance",
+        "title",
+        "subtitle",
+        "variant_picker",
+        "share",
+        "wine_badges",
+        "wine_ratings",
+        "description",
+        "price",
+        "buy_buttons",
+        "wine_details"
+      ],
+      "settings": {
+        "pinSection": "none",
+        "mobileTitle": true,
+        "mediaColumnWidth": "normal",
+        "mediaColumnHeight": false,
+        "mediaPosition": "3",
+        "mediaLayout": "row1",
+        "mediaLayoutMob": "row1",
+        "showThumbnailSlider": false,
+        "showSlideCounter": true,
+        "imageZoom": true,
+        "hideVariants": false,
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_video_controls": false,
+        "show_media_info": false,
+        "media_info": "Add model details, sizing info, or other notes here.",
+        "media_info_alignment": "left",
+        "media_info_bg": false,
+        "global_color_scheme": true,
+        "color_scheme": "",
+        "dialogPosition": "center",
+        "dialog_global_color_scheme": true,
+        "dialog_color_scheme": ""
+      }
+    },
+    "wine-cuisine": {
+      "type": "wine-cuisine",
+      "settings": {
+        "heading": "Pairs with your table",
+        "fold_height": 6,
+        "dish_motion": "swipe",
+        "dish_speed": 17,
+        "dish_pause": true,
+        "dish_reverse": false,
+        "dish_gap": 2,
+        "dish_size": 8,
+        "group_width": 0,
+        "title_bg": "#000000",
+        "title_color": "#FFFFFF",
+        "body_bg": "",
+        "body_color": "",
+        "global_color_scheme": true,
+        "color_scheme": ""
+      }
+    },
+    "wine-experts": {
+      "type": "wine-experts",
+      "settings": {
+        "heading": "Expert opinions",
+        "layout": "swipe",
+        "summary_style": "italic",
+        "fold_height": 9,
+        "logo_size": 11,
+        "title_bg": "",
+        "title_color": "",
+        "body_bg": "",
+        "body_color": "",
+        "global_color_scheme": true,
+        "color_scheme": ""
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "numberOfProds": 3,
+        "horizontalScroller": "mob",
+        "global_color_scheme": true,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "wine-cuisine",
+    "wine-experts",
+    "product-recommendations"
+  ]
+}

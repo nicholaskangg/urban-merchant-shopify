@@ -1,0 +1,30 @@
+{%- comment -%}
+    One wine detail section, mode-driven (like the description block's
+    "collapsible description" option, but per accordion):
+      mode: 'open'   → collapsible accordion, expanded on load
+            'closed' → collapsible accordion, collapsed on load
+            'static' → always visible, plain heading, not collapsible
+            ('hidden' is handled by the caller — this snippet is not rendered)
+    Accepts: heading {String}, content {String (HTML)}, mode {String}, block
+{%- endcomment -%}
+{%- liquid
+    # Optional custom padding (block settings) — CSS vars picked up by
+    # wine-product.css; absent = theme's own section padding.
+    assign acc_style = ''
+    if block.settings.custom_padding
+        assign acc_style = '--acc-py: ' | append: block.settings.acc_padding_y | append: 'rem; --acc-px: ' | append: block.settings.acc_padding_x | append: 'rem'
+    endif
+-%}
+{%- if mode == 'static' -%}
+<section class="wine-acc wine-acc--flat" {% if acc_style != blank %}style="{{ acc_style }}"{% endif %} {{ block.shopify_attributes }}>
+    <h3 class="wine-block__heading">{{ heading }}</h3>
+    <div class="text rte">{{ content }}</div>
+</section>
+{%- else -%}
+<section class="accordion wine-acc" {% if acc_style != blank %}style="{{ acc_style }}"{% endif %} {{ block.shopify_attributes }}>
+    <details {% if mode == 'open' %}open{% endif %}>
+        <summary class="dropdown-caret">{{ heading }}</summary>
+        <details-menu class="text rte">{{ content }}</details-menu>
+    </details>
+</section>
+{%- endif -%}

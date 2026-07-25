@@ -1,0 +1,19 @@
+{%- comment -%}
+    One dish food card for the wine cuisine section.
+    Accepts: dish — a `dish` metaobject (fields: name, photo, cuisine_tag).
+    Circular photo thumbnail + small-caps caption; photo-less dishes fall back
+    to a bordered name chip (no broken image).
+{%- endcomment -%}
+{%- assign photo = dish.photo.value -%}
+<li class="wine-dish{% unless photo %} wine-dish--nophoto{% endunless %}">
+    {%- if photo -%}
+        <span class="wine-dish__thumb">
+            <img
+                src="{{ photo | image_url: width: 220 }}"
+                srcset="{{ photo | image_url: width: 220 }} 1x, {{ photo | image_url: width: 440 }} 2x"
+                alt="{{ dish.name.value | escape }}"
+                width="110" height="110" loading="lazy">
+        </span>
+    {%- endif -%}
+    <span class="wine-dish__name">{{ dish.name.value }}</span>
+</li>
